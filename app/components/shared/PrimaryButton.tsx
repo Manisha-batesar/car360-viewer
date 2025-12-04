@@ -3,8 +3,10 @@ import { Button, type buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { VariantProps } from "class-variance-authority";
 
-// Extended button props following Liskov Substitution Principle
-// Can be used anywhere shadcn Button is expected
+/**
+ * Extended button props following Liskov Substitution Principle
+ * Can be used anywhere shadcn Button is expected
+ */
 type PrimaryButtonProps = {
   children: ReactNode;
   onClick?: () => void;
@@ -15,7 +17,10 @@ type PrimaryButtonProps = {
   size?: VariantProps<typeof buttonVariants>["size"];
 };
 
-// Primary button with gradient styling - extends shadcn Button
+/**
+ * Primary button with gradient styling
+ * Extends shadcn Button with custom styling
+ */
 export function PrimaryButton({
   children,
   onClick,
@@ -44,7 +49,9 @@ export function PrimaryButton({
   );
 }
 
-// Secondary button variant for alternative actions
+/**
+ * Secondary button variant for alternative actions
+ */
 export function SecondaryButton({
   children,
   onClick,
@@ -65,7 +72,9 @@ export function SecondaryButton({
   );
 }
 
-// Outline button variant
+/**
+ * Outline button variant
+ */
 export function OutlineButton({
   children,
   onClick,

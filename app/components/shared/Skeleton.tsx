@@ -1,18 +1,26 @@
 import { Skeleton as ShadcnSkeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
-// Composable skeleton variants following Open/Closed Principle
+/**
+ * Props for Skeleton component
+ */
 type SkeletonProps = {
   lines?: number;
   className?: string;
 };
 
+/**
+ * Props for SkeletonLine component
+ */
 type SkeletonLineProps = {
   width?: string;
   className?: string;
 };
 
-// Single line skeleton - composable unit
+/**
+ * Single line skeleton - composable unit
+ * Follows Open/Closed Principle
+ */
 function SkeletonLine({ width = "100%", className }: SkeletonLineProps) {
   return (
     <ShadcnSkeleton
@@ -22,7 +30,9 @@ function SkeletonLine({ width = "100%", className }: SkeletonLineProps) {
   );
 }
 
-// Card skeleton for loading states
+/**
+ * Card skeleton for loading states
+ */
 export function SkeletonCard({ className }: { className?: string }) {
   return (
     <div className={cn("space-y-4 rounded-xl border p-6", className)}>
@@ -33,7 +43,9 @@ export function SkeletonCard({ className }: { className?: string }) {
   );
 }
 
-// Image skeleton for gallery loading
+/**
+ * Image skeleton for gallery loading
+ */
 export function SkeletonImage({ className }: { className?: string }) {
   return (
     <ShadcnSkeleton
@@ -42,7 +54,9 @@ export function SkeletonImage({ className }: { className?: string }) {
   );
 }
 
-// Multi-line skeleton - backward compatible
+/**
+ * Multi-line skeleton - backward compatible
+ */
 export function Skeleton({ lines = 3, className }: SkeletonProps) {
   return (
     <div className={cn("space-y-3", className)}>
@@ -55,6 +69,3 @@ export function Skeleton({ lines = 3, className }: SkeletonProps) {
     </div>
   );
 }
-
-// Export all skeleton components
-export { SkeletonLine };

@@ -7,7 +7,10 @@ import {
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-// Following Open/Closed Principle - extensible via props
+/**
+ * Props for DataCard component
+ * Follows Open/Closed Principle - extensible via props
+ */
 type DataCardProps = {
   title: string;
   children: ReactNode;
@@ -17,6 +20,10 @@ type DataCardProps = {
   action?: ReactNode;
 };
 
+/**
+ * Reusable section card wrapper
+ * Uses composition with shadcn Card components
+ */
 export function DataCard({
   title,
   children,

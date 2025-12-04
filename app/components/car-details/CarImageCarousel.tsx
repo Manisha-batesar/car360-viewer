@@ -13,7 +13,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// Types following Interface Segregation Principle
+/**
+ * Image type for carousel
+ */
 export type CarouselImage = {
   src: string;
   alt: string;
@@ -25,7 +27,10 @@ type CarImageCarouselProps = {
   className?: string;
 };
 
-// Composable thumbnail component - Single Responsibility
+/**
+ * Composable thumbnail component
+ * Follows Single Responsibility Principle
+ */
 type ThumbnailProps = {
   image: CarouselImage;
   isActive: boolean;
@@ -55,7 +60,10 @@ function Thumbnail({ image, isActive, onClick }: ThumbnailProps) {
   );
 }
 
-// Composable hero image component - Single Responsibility
+/**
+ * Composable hero image component
+ * Follows Single Responsibility Principle
+ */
 type HeroImageProps = {
   image: CarouselImage;
   onClick: () => void;
@@ -79,7 +87,10 @@ function HeroImage({ image, onClick }: HeroImageProps) {
   );
 }
 
-// Main carousel component using composition
+/**
+ * Main carousel component using composition
+ * Combines hero image with thumbnail navigation
+ */
 export function CarImageCarousel({
   images,
   onView360,

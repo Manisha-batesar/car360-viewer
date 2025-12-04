@@ -2,23 +2,35 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
 
-// Types following Interface Segregation Principle
+/**
+ * Breadcrumb item type
+ * Follows Interface Segregation Principle
+ */
 export type Crumb = {
   label: string;
   href: string;
 };
 
+/**
+ * Props for Breadcrumbs component
+ */
 type BreadcrumbsProps = {
   items: Crumb[];
   className?: string;
 };
 
-// Composable Breadcrumb Item - Single Responsibility
+/**
+ * Props for BreadcrumbItem component
+ */
 type BreadcrumbItemProps = {
   item: Crumb;
   isLast: boolean;
 };
 
+/**
+ * Composable Breadcrumb Item
+ * Follows Single Responsibility Principle
+ */
 function BreadcrumbItem({ item, isLast }: BreadcrumbItemProps) {
   return (
     <li className="flex items-center gap-2">
@@ -38,7 +50,10 @@ function BreadcrumbItem({ item, isLast }: BreadcrumbItemProps) {
   );
 }
 
-// Main Breadcrumbs component - Composition
+/**
+ * Main Breadcrumbs component
+ * Uses composition pattern
+ */
 export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
     <nav

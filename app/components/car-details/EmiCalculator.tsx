@@ -2,41 +2,20 @@
 
 import { useMemo, useState } from "react";
 import { DataCard } from "./SectionCard";
-import { PrimaryButton } from "./PrimaryButton";
+import { PrimaryButton } from "@/app/components/shared/PrimaryButton";
 import { Slider } from "@/components/ui/slider";
+import type { CalculatorConfig, RangeSetting } from "@/types/index";
 
-// Types following Interface Segregation Principle
-type RangeSetting = {
-  label: string;
-  min: number;
-  max: number;
-  step: number;
-  defaultValue: number;
-};
-
-export type CalculatorConfig = {
-  title: string;
-  hero: {
-    label: string;
-    perText: string;
-    note: string;
-  };
-  ctaLabel: string;
-  interestRate: number;
-  minPrincipal: number;
-  sliders: {
-    loanAmount: RangeSetting;
-    downPayment: RangeSetting;
-    duration: RangeSetting;
-  };
-  disclaimers: string[];
-};
+// Re-export CalculatorConfig for backward compatibility
+export type { CalculatorConfig } from "@/types/index";
 
 type PriceCalculatorProps = {
   config: CalculatorConfig;
 };
 
-// Utility function - Single Responsibility
+/**
+ * Format number as Indian currency
+ */
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -44,7 +23,10 @@ const formatCurrency = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
-// Custom hook for EMI calculation - Single Responsibility
+/**
+ * Custom hook for EMI calculation
+ * Follows Single Responsibility Principle
+ */
 function useEmiCalculation(
   principal: number,
   monthlyRate: number,
@@ -59,7 +41,10 @@ function useEmiCalculation(
   }, [monthlyRate, months, principal]);
 }
 
-// Composable Slider with Label - Single Responsibility
+/**
+ * Composable Slider with Label
+ * Follows Single Responsibility Principle
+ */
 type LabeledSliderProps = {
   id: string;
   setting: RangeSetting;
@@ -106,7 +91,10 @@ function LabeledSlider({
   );
 }
 
-// Composable EMI Display - Single Responsibility
+/**
+ * Composable EMI Display
+ * Follows Single Responsibility Principle
+ */
 type EmiDisplayProps = {
   emi: string;
   label: string;
@@ -127,7 +115,10 @@ function EmiDisplay({ emi, label, perText }: EmiDisplayProps) {
   );
 }
 
-// Composable Gauge Chart - Single Responsibility
+/**
+ * Composable Gauge Chart
+ * Follows Single Responsibility Principle
+ */
 type GaugeChartProps = {
   interestShare: number;
   principal: number;
@@ -191,7 +182,10 @@ function GaugeChart({
   );
 }
 
-// Composable Disclaimers - Single Responsibility
+/**
+ * Composable Disclaimers
+ * Follows Single Responsibility Principle
+ */
 type DisclaimersProps = {
   disclaimers: string[];
 };
@@ -206,7 +200,9 @@ function Disclaimers({ disclaimers }: DisclaimersProps) {
   );
 }
 
-// Main EMI Calculator component using composition
+/**
+ * Main EMI Calculator component using composition
+ */
 export function PriceCalculator({ config }: PriceCalculatorProps) {
   const {
     title,
