@@ -81,6 +81,44 @@ type FrameLayer = {
   label: string;
 };
 
+// Types for 360 Images API response
+type Car360Image = {
+  id: number;
+  uri: string;
+  order: number;
+  angle: number;
+  slug: string;
+};
+
+type Car360ImagesData = {
+  data: {
+    id: number;
+    interior: {
+      lead_id: number;
+      version_id: number;
+      start_frame_order: number;
+      view_type: string;
+      image: Car360Image;
+    };
+    exterior_close: {
+      lead_id: number;
+      version_id: number;
+      start_frame_order: number;
+      view_type: string;
+      images: Car360Image[];
+    };
+    exterior_open: {
+      lead_id: number;
+      version_id: number;
+      start_frame_order: number;
+      view_type: string;
+      images: Car360Image[];
+    };
+  }[];
+  is_success: boolean;
+  status_code: number;
+};
+
 type CarData = {
   hero: {
     title: string;
@@ -119,71 +157,6 @@ function transformApiData(apiData: ApiCarData): CarData {
       src: ensureProtocol(photo.file.url),
       alt: photo.file_label,
     }));
-
-  // Define the proper 360° rotation order for exterior images
-  // These labels represent a clockwise rotation around the car
-  const exteriorRotationOrder = [
-    "FRONT VIEW",
-    "RIGHT FRONT CORNER VIEW",
-    "RIGHT SIDE VIEW",
-    "RIGHT REAR CORNER VIEW",
-    "BACK VIEW",
-    "LEFT REAR CORNER VIEW",
-    "LEFT SIDE VIEW",
-    "LEFT FRONT CORNER VIEW",
-  ];
-
-  // Build exterior 360 frames in proper rotation order
-  const exteriorImages = product_photos.images.exterior
-    .filter((photo) => photo.file.file_type === ".JPG");
-  
-  // Sort exterior images according to 360° rotation order
-  const sortedExteriorFrames = exteriorRotationOrder
-    .map(label => exteriorImages.find(img => img.file_label === label))
-    .filter((img): img is ProductPhoto => img !== undefined)
-    .map(photo => ensureProtocol(photo.file.url));
-
-  // If we don't have all rotation images, fall back to all exterior images
-  const exteriorFrames = sortedExteriorFrames.length >= 4 
-    ? sortedExteriorFrames 
-    : exteriorImages.map(photo => ensureProtocol(photo.file.url));
-
-  // Build open parts layer from interior images (doors open, boot, engine)
-  const openPartsLabels = [
-    "RIGHT FRONT DOOR OPEN VIEW",
-    "RIGHT REAR DOOR OPEN VIEW",
-    "LEFT FRONT DOOR OPEN VIEW",
-    "LEFT REAR DOOR OPEN VIEW",
-    "DICKY DOOR OPEN VIEW",
-    "DICKY INSIDE VIEW",
-  ];
-
-  const openPartsFrames = product_photos.images.interior
-    .filter((photo) => 
-      photo.file.file_type === ".JPG" && 
-      openPartsLabels.some(label => photo.file_label.includes(label.replace(" VIEW", "")))
-    )
-    .map((photo) => ensureProtocol(photo.file.url));
-
-  // Build engine layer
-  const engineFrames = product_photos.images.engine
-    .filter((photo) => photo.file.file_type === ".JPG")
-    .map((photo) => ensureProtocol(photo.file.url));
-
-  // Create layers for 360 viewer
-  const layers: FrameLayer[] = [
-    { frames: exteriorFrames, label: "Exterior 360°" },
-  ];
-
-  // Add open parts layer if we have images
-  if (openPartsFrames.length > 0) {
-    layers.push({ frames: openPartsFrames, label: "Open Parts" });
-  }
-
-  // Add engine layer if we have images  
-  if (engineFrames.length > 0) {
-    layers.push({ frames: engineFrames, label: "Engine Bay" });
-  }
 
   // Build overview from car data
   const overview = [
@@ -249,13 +222,57 @@ function transformApiData(apiData: ApiCarData): CarData {
     },
     gallery,
     viewer360: {
-      layers,
+      layers: [], // Will be populated from 360 images API
       ctaLabel: "View 360°",
       helperText: "Drag to rotate",
     },
     overview,
     priceCalculator,
   };
+}
+
+// Transform 360 Images API response to layers
+function transform360ImagesData(data: Car360ImagesData): FrameLayer[] {
+  if (!data.is_success || !data.data || data.data.length === 0) {
+    return [];
+  }
+
+  const carData = data.data[0];
+  const layers: FrameLayer[] = [];
+
+  // Add exterior close (main 360° view) - sorted by order/angle
+  if (carData.exterior_close?.images?.length > 0) {
+    const sortedImages = [...carData.exterior_close.images]
+      .sort((a, b) => a.order - b.order)
+      .map(img => ensureProtocol(img.uri));
+    
+    layers.push({
+      frames: sortedImages,
+      label: "Exterior 360°"
+    });
+  }
+
+  // Add exterior open (doors, boot open view) - sorted by order/angle
+  if (carData.exterior_open?.images?.length > 0) {
+    const sortedImages = [...carData.exterior_open.images]
+      .sort((a, b) => a.order - b.order)
+      .map(img => ensureProtocol(img.uri));
+    
+    layers.push({
+      frames: sortedImages,
+      label: "Open Parts 360°"
+    });
+  }
+
+  // Add interior view (single image, but we can include it)
+  if (carData.interior?.image?.uri) {
+    layers.push({
+      frames: [ensureProtocol(carData.interior.image.uri)],
+      label: "Interior"
+    });
+  }
+
+  return layers;
 }
 
 // Custom hook for data fetching - Single Responsibility
@@ -283,6 +300,36 @@ function useCarData() {
   }, []);
 
   return { carData, isLoading, error };
+}
+
+// Custom hook for fetching 360 images on demand
+function use360Images() {
+  const [layers, setLayers] = useState<FrameLayer[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [hasFetched, setHasFetched] = useState(false);
+
+  const fetch360Images = async () => {
+    if (hasFetched) return; // Don't fetch again if already fetched
+    
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      const response = await fetch("/api/car-images");
+      if (!response.ok) throw new Error("Failed to load 360° images");
+      const payload: Car360ImagesData = await response.json();
+      const transformedLayers = transform360ImagesData(payload);
+      setLayers(transformedLayers);
+      setHasFetched(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { layers, isLoading, error, fetch360Images, hasFetched };
 }
 
 // Composable Loading State - Single Responsibility
@@ -434,12 +481,19 @@ function OverviewSection({ overview }: OverviewSectionProps) {
 // Main Page Component - Composition Root
 export default function Home() {
   const { carData, isLoading, error } = useCarData();
+  const { layers: viewer360Layers, isLoading: is360Loading, fetch360Images } = use360Images();
   const [isViewerOpen, setViewerOpen] = useState(false);
   const calculatorRef = useRef<HTMLDivElement | null>(null);
 
   // Scroll handlers
   const scrollToCalculator = () => {
     calculatorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Handle opening 360 viewer - fetch images on demand
+  const handleOpen360Viewer = () => {
+    fetch360Images(); // Fetch 360 images when user clicks to open
+    setViewerOpen(true);
   };
 
   // Loading state
@@ -462,7 +516,7 @@ export default function Home() {
           title={hero.title}
           subtitle={hero.subtitle}
           gallery={gallery}
-          onView360={() => setViewerOpen(true)}
+          onView360={handleOpen360Viewer}
         />
 
         <PriceCard
@@ -474,11 +528,12 @@ export default function Home() {
 
       {/* 360 Viewer Modal */}
       <Viewer360
-        layers={viewer360.layers}
+        layers={viewer360Layers}
         helperText={viewer360.helperText}
         isOpen={isViewerOpen}
         onClose={() => setViewerOpen(false)}
         carName={hero.title}
+        isLoading={is360Loading}
       />
 
       {/* Overview Section */}

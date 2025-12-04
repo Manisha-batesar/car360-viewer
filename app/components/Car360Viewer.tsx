@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -24,6 +24,7 @@ type Viewer360Props = {
   isOpen: boolean;
   onClose: () => void;
   carName?: string;
+  isLoading?: boolean;
 };
 
 // Spin and explore overlay - shown until first interaction
@@ -143,7 +144,6 @@ function ZoomControls({
 function useSmooth360Rotation(layers: FrameLayer[]) {
   const [currentLayer, setCurrentLayer] = useState(0);
   const [position, setPosition] = useState(0); // Continuous position within current layer
-  const [frameIndex, setFrameIndex] = useState(0);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [velocity, setVelocity] = useState(0);
   
@@ -157,15 +157,13 @@ function useSmooth360Rotation(layers: FrameLayer[]) {
 
   const currentLayerFrames = layers[currentLayer]?.frames.length || 1;
 
-  // Update frame index based on position (loop within current layer)
-  useEffect(() => {
+  // Compute frame index from position (derived state using useMemo)
+  const frameIndex = useMemo(() => {
     let pos = position;
-    
     // Wrap position within current layer frames (continuous loop)
     while (pos < 0) pos += currentLayerFrames;
     pos = pos % currentLayerFrames;
-    
-    setFrameIndex(Math.floor(pos));
+    return Math.floor(pos);
   }, [position, currentLayerFrames]);
 
   // Momentum animation - loops within current layer
@@ -279,7 +277,6 @@ function useSmooth360Rotation(layers: FrameLayer[]) {
   const switchToLayer = useCallback((layerIndex: number) => {
     setCurrentLayer(layerIndex);
     setPosition(0); // Start from first frame of new layer
-    setFrameIndex(0);
     setVelocity(0);
   }, []);
 
@@ -301,12 +298,27 @@ function useSmooth360Rotation(layers: FrameLayer[]) {
   };
 }
 
+// Loading overlay component
+function LoadingOverlay({ visible }: { visible: boolean }) {
+  if (!visible) return null;
+  
+  return (
+    <div className="absolute inset-0 z-40 flex items-center justify-center bg-gray-100/80 backdrop-blur-sm">
+      <div className="flex flex-col items-center gap-4">
+        <div className="w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
+        <p className="text-lg font-medium text-gray-700">Loading 360° view...</p>
+      </div>
+    </div>
+  );
+}
+
 // Main 360 Viewer component using shadcn Dialog - Full Screen like Spinny
 export function Viewer360({
   layers,
   isOpen,
   onClose,
   carName = "Car",
+  isLoading = false,
 }: Viewer360Props) {
   const { 
     frameIndex, 
@@ -358,6 +370,9 @@ export function Viewer360({
           </DialogDescription>
         </DialogHeader>
 
+        {/* Loading overlay */}
+        <LoadingOverlay visible={isLoading || layers.length === 0} />
+
         {/* Close button - top right */}
         <Button
           variant="ghost"
@@ -368,31 +383,35 @@ export function Viewer360({
           <X className="w-5 h-5 text-gray-700" />
         </Button>
 
-        {/* Layer indicator - top center */}
-        <LayerIndicator 
-          layers={layers} 
-          currentLayer={currentLayer} 
-          onLayerChange={switchToLayer}
-          progress={layerProgress}
-        />
+        {/* Layer indicator - top center (only show when loaded) */}
+        {!isLoading && layers.length > 0 && (
+          <LayerIndicator 
+            layers={layers} 
+            currentLayer={currentLayer} 
+            onLayerChange={switchToLayer}
+            progress={layerProgress}
+          />
+        )}
 
         {/* Full screen car viewer */}
         <div
           className="relative w-full h-full cursor-grab active:cursor-grabbing select-none touch-none overflow-hidden"
           {...handlers}
         >
-          {/* Spin and explore overlay - visible until first drag */}
-          <SpinOverlay 
-            visible={!hasInteracted} 
-            layerLabel={layers[currentLayer]?.label}
-          />
+          {/* Spin and explore overlay - visible until first drag (only when loaded) */}
+          {!isLoading && layers.length > 0 && (
+            <SpinOverlay 
+              visible={!hasInteracted} 
+              layerLabel={layers[currentLayer]?.label}
+            />
+          )}
 
           {/* Car image - centered and full with smooth transitions */}
           <div
             className="absolute inset-0 flex items-center justify-center transition-transform duration-100 ease-out"
             style={{ transform: `scale(${zoom})` }}
           >
-            {frame && (
+            {frame && !isLoading && (
               <Image
                 src={frame}
                 alt={`360° view of ${carName} - ${layers[currentLayer]?.label} - frame ${frameIndex + 1}`}
@@ -427,25 +446,27 @@ export function Viewer360({
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-1/3 bg-linear-to-t from-gray-200/50 to-transparent" />
         </div>
 
-        {/* Bottom controls bar */}
-        <div className="absolute bottom-0 left-0 right-0 z-40">
-          {/* Layer info */}
-          <div className="flex justify-center mb-2">
-            <div className="bg-black/50 text-white px-3 py-1 rounded-full text-sm">
-              {layers[currentLayer]?.label} • Frame {frameIndex + 1}/{currentFrames.length}
+        {/* Bottom controls bar (only show when loaded) */}
+        {!isLoading && layers.length > 0 && (
+          <div className="absolute bottom-0 left-0 right-0 z-40">
+            {/* Layer info */}
+            <div className="flex justify-center mb-2">
+              <div className="bg-black/50 text-white px-3 py-1 rounded-full text-sm">
+                {layers[currentLayer]?.label} • Frame {frameIndex + 1}/{currentFrames.length}
+              </div>
+            </div>
+            
+            {/* Zoom controls - bottom right */}
+            <div className="flex justify-end px-4 pb-4 sm:px-6 sm:pb-6">
+              <ZoomControls
+                zoom={zoom}
+                onZoomIn={handleZoomIn}
+                onZoomOut={handleZoomOut}
+                onFullscreen={handleFullscreen}
+              />
             </div>
           </div>
-          
-          {/* Zoom controls - bottom right */}
-          <div className="flex justify-end px-4 pb-4 sm:px-6 sm:pb-6">
-            <ZoomControls
-              zoom={zoom}
-              onZoomIn={handleZoomIn}
-              onZoomOut={handleZoomOut}
-              onFullscreen={handleFullscreen}
-            />
-          </div>
-        </div>
+        )}
       </DialogContent>
     </Dialog>
   );
