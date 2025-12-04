@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Breadcrumbs, Crumb } from "./components/CarBreadcrumbs";
+import { Crumb } from "./components/CarBreadcrumbs";
 import { Carousel } from "./components/CarImageCarousel";
 import { Viewer360 } from "./components/Car360Viewer";
 import { DataCard } from "./components/SectionCard";
@@ -104,27 +104,30 @@ export default function Home() {
     );
   }
 
-  const { hero, gallery, viewer360, breadcrumbs, priceCalculator, similarCars } =
-    carData;
+  const { hero, gallery, viewer360, priceCalculator, similarCars } = carData;
 
   return (
-    <main className="mx-auto max-w-6xl space-y-10 px-4 pb-20 pt-6">
-      {/* Mobile stacks to single column while desktop matches marketplace split hero */}
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
-        <div className="space-y-4 md:space-y-6">
-          <h1 className="text-2xl font-semibold text-slate-900 md:text-4xl">
+    <main className="mx-auto w-full max-w-6xl min-h-screen space-y-10 px-4 pb-20 pt-6">
+      {/* Mobile/tablet stay single column; wide screens use split hero layout */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)] items-start">
+        <div className="space-y-3 sm:space-y-4 md:space-y-6">
+          <h1 className="wrap-break-word text-xl font-semibold text-slate-900 sm:text-2xl md:text-3xl lg:text-4xl">
             {hero.title}
           </h1>
-          <p className="text-lg text-slate-500">{hero.subtitle}</p>
+          <p className="text-sm text-slate-500 sm:text-base md:text-lg">
+            {hero.subtitle}
+          </p>
           <Carousel images={gallery} onView360={() => setViewerOpen(true)} />
         </div>
 
         <DataCard
           title="Fixed on road price"
-          className="flex h-full flex-col justify-between"
+          className="mt-4 w-full max-w-md lg:mt-0 lg:ml-auto"
         >
-          <p className="text-3xl font-semibold text-slate-900">{hero.price}</p>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="wrap-break-word text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl">
+            {hero.price}
+          </p>
+          <p className="mt-2 text-xs text-slate-500 sm:text-sm">
             Includes RC transfer, insurance & more
           </p>
 
@@ -205,7 +208,7 @@ export default function Home() {
               key={car.id}
               className="flex gap-4 rounded-3xl border border-white/60 bg-white/80 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:shadow-[0_30px_80px_rgba(15,23,42,0.12)]"
             >
-              <div className="relative h-32 w-40 flex-shrink-0 overflow-hidden rounded-2xl bg-slate-100">
+              <div className="relative h-32 w-40 shrink-0 overflow-hidden rounded-2xl bg-slate-100">
                 <Image
                   src={car.image}
                   alt={car.title}
