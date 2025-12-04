@@ -38,7 +38,7 @@ function Thumbnail({ image, isActive, onClick }: ThumbnailProps) {
       type="button"
       onClick={onClick}
       className={cn(
-        "relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-all",
+        "relative aspect-video min-w-[70px] sm:min-w-[90px] shrink-0 overflow-hidden rounded-md sm:rounded-lg border-2 transition-all",
         isActive
           ? "border-primary ring-2 ring-primary/20"
           : "border-transparent opacity-70 hover:opacity-100"
@@ -48,7 +48,7 @@ function Thumbnail({ image, isActive, onClick }: ThumbnailProps) {
         src={image.src}
         alt={image.alt}
         fill
-        sizes="96px"
+        sizes="(max-width: 640px) 70px, 90px"
         className="object-cover"
       />
     </button>
@@ -64,7 +64,7 @@ type HeroImageProps = {
 function HeroImage({ image, onClick }: HeroImageProps) {
   return (
     <div
-      className="relative h-[340px] cursor-pointer sm:h-[420px] lg:h-[520px]"
+      className="relative aspect-4/3 w-full cursor-pointer"
       onClick={onClick}
     >
       <Image
@@ -72,6 +72,7 @@ function HeroImage({ image, onClick }: HeroImageProps) {
         alt={image.alt}
         fill
         className="object-cover"
+        sizes="100vw"
         priority
       />
     </div>
@@ -84,76 +85,97 @@ export function CarImageCarousel({
   onView360,
   className,
 }: CarImageCarouselProps) {
-  const [api, setApi] = useState<CarouselApi>();
+  const [mainApi, setMainApi] = useState<CarouselApi>();
+  const [thumbApi, setThumbApi] = useState<CarouselApi>();
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // Sync main carousel with thumbnail selection
   const scrollTo = useCallback(
     (index: number) => {
-      api?.scrollTo(index);
+      mainApi?.scrollTo(index);
+      thumbApi?.scrollTo(index);
       setActiveIndex(index);
     },
-    [api]
+    [mainApi, thumbApi]
   );
 
-  // Sync state with carousel API
-  const handleSelect = useCallback(() => {
-    if (!api) return;
-    setActiveIndex(api.selectedScrollSnap());
-  }, [api]);
+  // Sync state with main carousel API
+  const handleMainSelect = useCallback(() => {
+    if (!mainApi) return;
+    const index = mainApi.selectedScrollSnap();
+    setActiveIndex(index);
+    thumbApi?.scrollTo(index);
+  }, [mainApi, thumbApi]);
 
-  // Set up the API and event listener
-  const handleSetApi = useCallback(
+  // Set up the main carousel API and event listener
+  const handleSetMainApi = useCallback(
     (newApi: CarouselApi) => {
-      setApi(newApi);
+      setMainApi(newApi);
       if (newApi) {
-        newApi.on("select", handleSelect);
+        newApi.on("select", handleMainSelect);
       }
     },
-    [handleSelect]
+    [handleMainSelect]
   );
 
   if (!images.length) return null;
 
   return (
-    <div className={cn("space-y-4", className)}>
+    <div className={cn("w-full max-w-full overflow-hidden space-y-3", className)}>
+      {/* Main Image Carousel */}
       <Carousel
-        setApi={handleSetApi}
-        className="relative overflow-hidden rounded-2xl bg-card shadow-lg"
-        opts={{ loop: true }}
+        setApi={handleSetMainApi}
+        className="relative w-full rounded-xl sm:rounded-2xl bg-card shadow-lg"
+        opts={{ loop: true, containScroll: "trimSnaps" }}
       >
-        <CarouselContent>
+        <CarouselContent className="ml-0">
           {images.map((image) => (
-            <CarouselItem key={image.src}>
+            <CarouselItem key={image.src} className="pl-0 basis-full">
               <HeroImage image={image} onClick={onView360} />
             </CarouselItem>
           ))}
         </CarouselContent>
 
-        <CarouselPrevious className="left-4 bg-background/90 hover:bg-background" />
-        <CarouselNext className="right-4 bg-background/90 hover:bg-background" />
+        <CarouselPrevious className="left-2 sm:left-3 size-8 sm:size-9 bg-background/90 hover:bg-background border-0 shadow-md" />
+        <CarouselNext className="right-2 sm:right-3 size-8 sm:size-9 bg-background/90 hover:bg-background border-0 shadow-md" />
 
         {/* View 360 CTA */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
+        <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-10">
           <Button
             onClick={onView360}
-            className="rounded-full bg-linear-to-r from-indigo-600 to-purple-600 px-6 shadow-lg"
+            size="sm"
+            className="rounded-full bg-linear-to-r from-indigo-600 to-purple-600 px-4 sm:px-5 text-xs sm:text-sm shadow-lg"
           >
             View 360°
           </Button>
         </div>
       </Carousel>
 
-      {/* Thumbnail strip */}
-      <div className="flex gap-3 overflow-x-auto pb-2">
-        {images.map((image, index) => (
-          <Thumbnail
-            key={image.src}
-            image={image}
-            isActive={index === activeIndex}
-            onClick={() => scrollTo(index)}
-          />
-        ))}
-      </div>
+      {/* Thumbnail Carousel - scrollable on all screens */}
+      <Carousel
+        setApi={setThumbApi}
+        className="w-full"
+        opts={{
+          align: "start",
+          containScroll: "keepSnaps",
+          dragFree: true,
+        }}
+      >
+        <CarouselContent className="ml-0 gap-2">
+          {images.map((image, index) => (
+            <CarouselItem
+              key={image.src}
+              className="pl-0 basis-auto"
+            >
+              <Thumbnail
+                image={image}
+                isActive={index === activeIndex}
+                onClick={() => scrollTo(index)}
+              />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
     </div>
   );
 }

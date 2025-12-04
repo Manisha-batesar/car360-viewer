@@ -117,7 +117,7 @@ function HeroSection({
   onView360,
 }: HeroSectionProps) {
   return (
-    <div className="space-y-3 sm:space-y-4 md:space-y-6">
+    <div className="min-w-0 space-y-3 sm:space-y-4 md:space-y-6">
       <h1 className="wrap-break-word text-xl font-semibold text-foreground sm:text-2xl md:text-3xl lg:text-4xl">
         {title}
       </h1>
@@ -298,9 +298,9 @@ export default function Home() {
   const { hero, gallery, viewer360, priceCalculator, similarCars, overview } = carData;
 
   return (
-    <main className="mx-auto w-full max-w-6xl min-h-screen space-y-10 px-4 pb-20 pt-6">
-      {/* Hero grid layout */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)] items-start">
+    <main className="mx-auto w-full max-w-6xl min-h-screen space-y-6 sm:space-y-8 lg:space-y-10 px-4 pb-20 pt-4 sm:pt-6">
+      {/* Hero grid layout - stacks on mobile, side-by-side on desktop */}
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] items-start">
         <HeroSection
           title={hero.title}
           subtitle={hero.subtitle}
