@@ -10,8 +10,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { X, Minus, Plus, Maximize2, Camera, Eye, Images, RotateCcw } from "lucide-react";
+import { X, Minus, Plus, Maximize2, RotateCcw } from "lucide-react";
 
 // Types following Interface Segregation
 type Viewer360Props = {
@@ -21,8 +20,6 @@ type Viewer360Props = {
   onClose: () => void;
   carName?: string;
 };
-
-type ViewTab = "exterior" | "interior" | "gallery";
 
 // Spin and explore overlay - shown until first interaction
 function SpinOverlay({ visible }: { visible: boolean }) {
@@ -40,80 +37,6 @@ function SpinOverlay({ visible }: { visible: boolean }) {
           <p className="text-base text-purple-700/80">Click and drag to rotate the car</p>
         </div>
       </div>
-    </div>
-  );
-}
-
-// Tab button component
-function TabButton({
-  active,
-  icon: Icon,
-  label,
-  onClick,
-  disabled = false,
-}: {
-  active: boolean;
-  icon: React.ComponentType<{ className?: string }>;
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className={cn(
-        "flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium transition-all rounded-lg",
-        active
-          ? "bg-purple-600 text-white shadow-lg"
-          : "text-gray-600 hover:bg-gray-100",
-        disabled && "opacity-50 cursor-not-allowed hover:bg-transparent"
-      )}
-    >
-      <Icon className="w-4 h-4" />
-      <span className="hidden sm:inline">{label}</span>
-    </button>
-  );
-}
-
-// Hotspots toggle component
-function HotspotsToggle({
-  enabled,
-  onToggle,
-  disabled = false,
-}: {
-  enabled: boolean;
-  onToggle: () => void;
-  disabled?: boolean;
-}) {
-  return (
-    <div className={cn(
-      "flex items-center gap-2 bg-white rounded-full px-2 py-1.5 sm:px-3 sm:py-2 shadow-lg",
-      disabled && "opacity-50"
-    )}>
-      <span
-        className={cn(
-          "w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full",
-          enabled ? "bg-orange-500" : "bg-gray-300"
-        )}
-      />
-      <span className="text-xs sm:text-sm font-medium text-gray-700">Hotspots</span>
-      <button
-        onClick={onToggle}
-        disabled={disabled}
-        className={cn(
-          "relative w-8 h-5 sm:w-10 sm:h-6 rounded-full transition-colors",
-          enabled ? "bg-purple-600" : "bg-gray-300",
-          disabled && "cursor-not-allowed"
-        )}
-      >
-        <span
-          className={cn(
-            "absolute top-0.5 sm:top-1 w-4 h-4 rounded-full bg-white transition-transform shadow",
-            enabled ? "translate-x-3.5 sm:translate-x-5" : "translate-x-0.5 sm:translate-x-1"
-          )}
-        />
-      </button>
     </div>
   );
 }
@@ -228,8 +151,6 @@ export function Viewer360({
   carName = "Car",
 }: Viewer360Props) {
   const { frameIndex, hasInteracted, handlers } = useDragRotation(frames.length);
-  const [activeTab, setActiveTab] = useState<ViewTab>("exterior");
-  const [hotspotsEnabled, setHotspotsEnabled] = useState(true);
   const [zoom, setZoom] = useState(1);
   const frame = frames[frameIndex];
 
@@ -292,51 +213,14 @@ export function Viewer360({
 
         {/* Bottom controls bar */}
         <div className="absolute bottom-0 left-0 right-0 z-40">
-          {/* Controls container - stacks on mobile, row on desktop */}
-          <div className="flex flex-col gap-3 px-4 pb-4 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-6">
-            {/* Mobile: Tab buttons first (center), Desktop: Hotspots first (left) */}
-            <div className="order-2 sm:order-1">
-              {/* Hotspots toggle - disabled */}
-              <HotspotsToggle
-                enabled={hotspotsEnabled}
-                onToggle={() => setHotspotsEnabled(!hotspotsEnabled)}
-                disabled={true}
-              />
-            </div>
-
-            {/* Tab buttons - center */}
-            <div className="order-1 sm:order-2 flex items-center justify-center bg-white rounded-xl shadow-lg p-1">
-              <TabButton
-                active={activeTab === "exterior"}
-                icon={Camera}
-                label="Exterior"
-                onClick={() => setActiveTab("exterior")}
-                disabled={true}
-              />
-              <TabButton
-                active={activeTab === "interior"}
-                icon={Eye}
-                label="Interior"
-                onClick={() => setActiveTab("interior")}
-              />
-              <TabButton
-                active={activeTab === "gallery"}
-                icon={Images}
-                label="Gallery"
-                onClick={() => setActiveTab("gallery")}
-                disabled={true}
-              />
-            </div>
-
-            {/* Zoom controls - bottom right */}
-            <div className="order-3 flex justify-end">
-              <ZoomControls
-                zoom={zoom}
-                onZoomIn={handleZoomIn}
-                onZoomOut={handleZoomOut}
-                onFullscreen={handleFullscreen}
-              />
-            </div>
+          {/* Zoom controls - bottom right */}
+          <div className="flex justify-end px-4 pb-4 sm:px-6 sm:pb-6">
+            <ZoomControls
+              zoom={zoom}
+              onZoomIn={handleZoomIn}
+              onZoomOut={handleZoomOut}
+              onFullscreen={handleFullscreen}
+            />
           </div>
         </div>
       </DialogContent>
