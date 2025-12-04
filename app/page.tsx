@@ -321,6 +321,7 @@ export default function Home() {
         helperText={viewer360.helperText}
         isOpen={isViewerOpen}
         onClose={() => setViewerOpen(false)}
+        carName={hero.title}
       />
 
       {/* Overview Section */}
