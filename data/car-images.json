@@ -1,0 +1,675 @@
+{
+  "data": [
+    {
+      "id": 16191379,
+      "interior": {
+        "lead_id": 16191379,
+        "version_id": 553465,
+        "start_frame_order": 0,
+        "view_type": "interior",
+        "image": {
+          "id": 16539032,
+          "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/bacd6c20bfc1424389b8deecf81f1304/raw/file.JPG?original=true",
+          "order": null,
+          "angle": 0,
+          "slug": "bacd6c20bfc1424389b8deecf81f1304"
+        }
+      },
+      "exterior_close": {
+        "lead_id": 16191379,
+        "version_id": 553463,
+        "start_frame_order": 7,
+        "view_type": "exterior_close",
+        "images": [
+          {
+            "id": 16538941,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/577adca051654bee8402cf96e54b65da/raw/file.JPG",
+            "order": 0,
+            "angle": 0,
+            "slug": "577adca051654bee8402cf96e54b65da"
+          },
+          {
+            "id": 16538942,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/b1c87f6165554efcb5647492ba8a6b46/raw/file.JPG",
+            "order": 1,
+            "angle": 7.826086956521739,
+            "slug": "b1c87f6165554efcb5647492ba8a6b46"
+          },
+          {
+            "id": 16538943,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/d82ebc3140854b27840b149067f0756a/raw/file.JPG",
+            "order": 2,
+            "angle": 15.652173913043478,
+            "slug": "d82ebc3140854b27840b149067f0756a"
+          },
+          {
+            "id": 16538944,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/f44d2a681cd84a2f8f60c56f6e5679ed/raw/file.JPG",
+            "order": 3,
+            "angle": 23.47826086956522,
+            "slug": "f44d2a681cd84a2f8f60c56f6e5679ed"
+          },
+          {
+            "id": 16538945,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/9d385282b1ad49cfbf12db23653e7f75/raw/file.JPG",
+            "order": 4,
+            "angle": 31.304347826086957,
+            "slug": "9d385282b1ad49cfbf12db23653e7f75"
+          },
+          {
+            "id": 16538946,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/f11c3165c7354b188dd7eeb50ca421fa/raw/file.JPG",
+            "order": 5,
+            "angle": 39.130434782608695,
+            "slug": "f11c3165c7354b188dd7eeb50ca421fa"
+          },
+          {
+            "id": 16538947,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/f55c5266420040fb94341d14c1c70c4d/raw/file.JPG",
+            "order": 6,
+            "angle": 46.95652173913044,
+            "slug": "f55c5266420040fb94341d14c1c70c4d"
+          },
+          {
+            "id": 16538948,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/50e292be244148cab48ecf3ef901e08d/raw/file.JPG",
+            "order": 7,
+            "angle": 54.78260869565217,
+            "slug": "50e292be244148cab48ecf3ef901e08d"
+          },
+          {
+            "id": 16538949,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/83531ae1411141ab95d1bff99748a80e/raw/file.JPG",
+            "order": 8,
+            "angle": 62.608695652173914,
+            "slug": "83531ae1411141ab95d1bff99748a80e"
+          },
+          {
+            "id": 16538950,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/a477f062d9354b6985802b05b5115cae/raw/file.JPG",
+            "order": 9,
+            "angle": 70.43478260869566,
+            "slug": "a477f062d9354b6985802b05b5115cae"
+          },
+          {
+            "id": 16538951,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/1c7c9eda625d48a688ac60e6f6c479e4/raw/file.JPG",
+            "order": 10,
+            "angle": 78.26086956521739,
+            "slug": "1c7c9eda625d48a688ac60e6f6c479e4"
+          },
+          {
+            "id": 16538952,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/e8ea4b394f7c4128855fd70020d58f91/raw/file.JPG",
+            "order": 11,
+            "angle": 86.08695652173913,
+            "slug": "e8ea4b394f7c4128855fd70020d58f91"
+          },
+          {
+            "id": 16538953,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/addc3f6fe511476780a69feff010577d/raw/file.JPG",
+            "order": 12,
+            "angle": 93.91304347826087,
+            "slug": "addc3f6fe511476780a69feff010577d"
+          },
+          {
+            "id": 16538954,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/7a91b7294e4c44719fcefcd9fe0a2a56/raw/file.JPG",
+            "order": 13,
+            "angle": 101.73913043478261,
+            "slug": "7a91b7294e4c44719fcefcd9fe0a2a56"
+          },
+          {
+            "id": 16538955,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/1d2c6d04bd674e8cad2e0895d9236399/raw/file.JPG",
+            "order": 14,
+            "angle": 109.56521739130434,
+            "slug": "1d2c6d04bd674e8cad2e0895d9236399"
+          },
+          {
+            "id": 16538956,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/92ba315a0b704e95b51075f659b2df38/raw/file.JPG",
+            "order": 15,
+            "angle": 117.3913043478261,
+            "slug": "92ba315a0b704e95b51075f659b2df38"
+          },
+          {
+            "id": 16538957,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/e9108676760441bfa0ff1574dfd2b282/raw/file.JPG",
+            "order": 16,
+            "angle": 125.21739130434783,
+            "slug": "e9108676760441bfa0ff1574dfd2b282"
+          },
+          {
+            "id": 16538958,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/140e84b27d5e443a92763350553780b7/raw/file.JPG",
+            "order": 17,
+            "angle": 133.04347826086956,
+            "slug": "140e84b27d5e443a92763350553780b7"
+          },
+          {
+            "id": 16538959,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/a440a4285980455cb786e20b5a5247ae/raw/file.JPG",
+            "order": 18,
+            "angle": 140.8695652173913,
+            "slug": "a440a4285980455cb786e20b5a5247ae"
+          },
+          {
+            "id": 16538960,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/70af94cdc564484088eb42d4324898b3/raw/file.JPG",
+            "order": 19,
+            "angle": 148.69565217391303,
+            "slug": "70af94cdc564484088eb42d4324898b3"
+          },
+          {
+            "id": 16538961,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/0989da539ceb432e814a9472dbbf2538/raw/file.JPG",
+            "order": 20,
+            "angle": 156.52173913043478,
+            "slug": "0989da539ceb432e814a9472dbbf2538"
+          },
+          {
+            "id": 16538962,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/67386b406dd2465e96e927e0544e12e1/raw/file.JPG",
+            "order": 21,
+            "angle": 164.34782608695653,
+            "slug": "67386b406dd2465e96e927e0544e12e1"
+          },
+          {
+            "id": 16538963,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/22efe71c2e1f4ce3b7b37578f08a440e/raw/file.JPG",
+            "order": 22,
+            "angle": 172.17391304347825,
+            "slug": "22efe71c2e1f4ce3b7b37578f08a440e"
+          },
+          {
+            "id": 16538964,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/80ce140bcbfc45438610f4ea17c33711/raw/file.JPG",
+            "order": 23,
+            "angle": 180,
+            "slug": "80ce140bcbfc45438610f4ea17c33711"
+          },
+          {
+            "id": 16538965,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/65e3043b331b4bc7a047b6fd644843f4/raw/file.JPG",
+            "order": 24,
+            "angle": 187.82608695652175,
+            "slug": "65e3043b331b4bc7a047b6fd644843f4"
+          },
+          {
+            "id": 16538966,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/8084387dfaba45eda9b6bb2871630825/raw/file.JPG",
+            "order": 25,
+            "angle": 195.65217391304347,
+            "slug": "8084387dfaba45eda9b6bb2871630825"
+          },
+          {
+            "id": 16538967,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/ebecc448c8ee4da9bffcabe869ab76fc/raw/file.JPG",
+            "order": 26,
+            "angle": 203.47826086956522,
+            "slug": "ebecc448c8ee4da9bffcabe869ab76fc"
+          },
+          {
+            "id": 16538968,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/ea4d0c6ac9d045868199e47864b79c36/raw/file.JPG",
+            "order": 27,
+            "angle": 211.30434782608697,
+            "slug": "ea4d0c6ac9d045868199e47864b79c36"
+          },
+          {
+            "id": 16538969,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/fdb338dd700f45f69cb60be4ea1b57e9/raw/file.JPG",
+            "order": 28,
+            "angle": 219.1304347826087,
+            "slug": "fdb338dd700f45f69cb60be4ea1b57e9"
+          },
+          {
+            "id": 16538970,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/9cc4a86d6cf74e6588b036504129c321/raw/file.JPG",
+            "order": 29,
+            "angle": 226.95652173913044,
+            "slug": "9cc4a86d6cf74e6588b036504129c321"
+          },
+          {
+            "id": 16538971,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/45df7834855f4f009ff4570bd25d7a0e/raw/file.JPG",
+            "order": 30,
+            "angle": 234.7826086956522,
+            "slug": "45df7834855f4f009ff4570bd25d7a0e"
+          },
+          {
+            "id": 16538972,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/0b3b6522b25e4cf58ecdc2ed653b0897/raw/file.JPG",
+            "order": 31,
+            "angle": 242.6086956521739,
+            "slug": "0b3b6522b25e4cf58ecdc2ed653b0897"
+          },
+          {
+            "id": 16538973,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/bf5ebced4e554d8d912ab45ac2eec8cf/raw/file.JPG",
+            "order": 32,
+            "angle": 250.43478260869566,
+            "slug": "bf5ebced4e554d8d912ab45ac2eec8cf"
+          },
+          {
+            "id": 16538974,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/70c556efb7034f228de0c357b79f9f07/raw/file.JPG",
+            "order": 33,
+            "angle": 258.2608695652174,
+            "slug": "70c556efb7034f228de0c357b79f9f07"
+          },
+          {
+            "id": 16538975,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/be89e99ffb764c1dbe12289a2a74fc96/raw/file.JPG",
+            "order": 34,
+            "angle": 266.0869565217391,
+            "slug": "be89e99ffb764c1dbe12289a2a74fc96"
+          },
+          {
+            "id": 16538976,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/0c7036e4466a426f9c71b040dd701461/raw/file.JPG",
+            "order": 35,
+            "angle": 273.9130434782609,
+            "slug": "0c7036e4466a426f9c71b040dd701461"
+          },
+          {
+            "id": 16538977,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/699fe3f1045348e3a0ca03378ff23ccf/raw/file.JPG",
+            "order": 36,
+            "angle": 281.7391304347826,
+            "slug": "699fe3f1045348e3a0ca03378ff23ccf"
+          },
+          {
+            "id": 16538978,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/5ddf9686bbac405d9fc0b5ec9e409793/raw/file.JPG",
+            "order": 37,
+            "angle": 289.5652173913044,
+            "slug": "5ddf9686bbac405d9fc0b5ec9e409793"
+          },
+          {
+            "id": 16538979,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/3edb5710d89f44048e62b0b8f3869a84/raw/file.JPG",
+            "order": 38,
+            "angle": 297.39130434782606,
+            "slug": "3edb5710d89f44048e62b0b8f3869a84"
+          },
+          {
+            "id": 16538980,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/eadf6a1c7f554d5fb6279730470f4ee1/raw/file.JPG",
+            "order": 39,
+            "angle": 305.2173913043478,
+            "slug": "eadf6a1c7f554d5fb6279730470f4ee1"
+          },
+          {
+            "id": 16538981,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/b4d892b753cf4837b96f765dcc988e45/raw/file.JPG",
+            "order": 40,
+            "angle": 313.04347826086956,
+            "slug": "b4d892b753cf4837b96f765dcc988e45"
+          },
+          {
+            "id": 16538982,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/7ff55f26ff374009ab47a7af49410b4f/raw/file.JPG",
+            "order": 41,
+            "angle": 320.8695652173913,
+            "slug": "7ff55f26ff374009ab47a7af49410b4f"
+          },
+          {
+            "id": 16538983,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/03a7a5da6ba341768765290b0cbf3cff/raw/file.JPG",
+            "order": 42,
+            "angle": 328.69565217391306,
+            "slug": "03a7a5da6ba341768765290b0cbf3cff"
+          },
+          {
+            "id": 16538984,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/4a524f17abe94df2ac66f66daabfb654/raw/file.JPG",
+            "order": 43,
+            "angle": 336.5217391304348,
+            "slug": "4a524f17abe94df2ac66f66daabfb654"
+          },
+          {
+            "id": 16538985,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/7a5da7145324406e84cd7db48226fa0d/raw/file.JPG",
+            "order": 44,
+            "angle": 344.3478260869565,
+            "slug": "7a5da7145324406e84cd7db48226fa0d"
+          },
+          {
+            "id": 16538986,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/7a91b3df67814cb79d345cede9ec6179/raw/file.JPG",
+            "order": 45,
+            "angle": 352.17391304347825,
+            "slug": "7a91b3df67814cb79d345cede9ec6179"
+          }
+        ]
+      },
+      "exterior_open": {
+        "lead_id": 16191379,
+        "version_id": 553464,
+        "start_frame_order": 7,
+        "view_type": "exterior_open",
+        "images": [
+          {
+            "id": 16538987,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/de529bdf6d6e45a7ba6114ff038d8749/raw/file.JPG",
+            "order": 0,
+            "angle": 0,
+            "slug": "de529bdf6d6e45a7ba6114ff038d8749"
+          },
+          {
+            "id": 16538988,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/e614af269f8f4728a2b4e80388c3692d/raw/file.JPG",
+            "order": 1,
+            "angle": 8,
+            "slug": "e614af269f8f4728a2b4e80388c3692d"
+          },
+          {
+            "id": 16538989,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/57ff2f2f87ea4e528dca1307f988f114/raw/file.JPG",
+            "order": 2,
+            "angle": 16,
+            "slug": "57ff2f2f87ea4e528dca1307f988f114"
+          },
+          {
+            "id": 16538990,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/a83712459aee4a8090dc3173bc193b8e/raw/file.JPG",
+            "order": 3,
+            "angle": 24,
+            "slug": "a83712459aee4a8090dc3173bc193b8e"
+          },
+          {
+            "id": 16538991,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/bcb4bff473e643e78860edef7bc865d7/raw/file.JPG",
+            "order": 4,
+            "angle": 32,
+            "slug": "bcb4bff473e643e78860edef7bc865d7"
+          },
+          {
+            "id": 16538992,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/e7901426e59d4fe4be102a17bb736ef2/raw/file.JPG",
+            "order": 5,
+            "angle": 40,
+            "slug": "e7901426e59d4fe4be102a17bb736ef2"
+          },
+          {
+            "id": 16538993,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/3655125e55314eb09fb56b1a55e1dc5d/raw/file.JPG",
+            "order": 6,
+            "angle": 48,
+            "slug": "3655125e55314eb09fb56b1a55e1dc5d"
+          },
+          {
+            "id": 16538994,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/bfbb50d69efe4d0d80ddcda9ef175b90/raw/file.JPG",
+            "order": 7,
+            "angle": 56,
+            "slug": "bfbb50d69efe4d0d80ddcda9ef175b90"
+          },
+          {
+            "id": 16538995,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/a5a37df633864211a3725050dabf24f6/raw/file.JPG",
+            "order": 8,
+            "angle": 64,
+            "slug": "a5a37df633864211a3725050dabf24f6"
+          },
+          {
+            "id": 16538996,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/57940cffc64e48c3a7c87960de3aa5e4/raw/file.JPG",
+            "order": 9,
+            "angle": 72,
+            "slug": "57940cffc64e48c3a7c87960de3aa5e4"
+          },
+          {
+            "id": 16538997,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/91a06fe372fa4325af82e7a6aef2b6a6/raw/file.JPG",
+            "order": 10,
+            "angle": 80,
+            "slug": "91a06fe372fa4325af82e7a6aef2b6a6"
+          },
+          {
+            "id": 16538998,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/9a994ac8cc454cc5a5ffdb3ec729c107/raw/file.JPG",
+            "order": 11,
+            "angle": 88,
+            "slug": "9a994ac8cc454cc5a5ffdb3ec729c107"
+          },
+          {
+            "id": 16538999,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/0f3cc69f9628406d8e47d41001677e72/raw/file.JPG",
+            "order": 12,
+            "angle": 96,
+            "slug": "0f3cc69f9628406d8e47d41001677e72"
+          },
+          {
+            "id": 16539000,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/a20b8af3b4264c2e890185ef3a40a665/raw/file.JPG",
+            "order": 13,
+            "angle": 104,
+            "slug": "a20b8af3b4264c2e890185ef3a40a665"
+          },
+          {
+            "id": 16539001,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/e7b1a7b0b55b46e6b5abe54ed63f1892/raw/file.JPG",
+            "order": 14,
+            "angle": 112,
+            "slug": "e7b1a7b0b55b46e6b5abe54ed63f1892"
+          },
+          {
+            "id": 16539002,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/194b98dcbdee4641a32f05068aa7d0aa/raw/file.JPG",
+            "order": 15,
+            "angle": 120,
+            "slug": "194b98dcbdee4641a32f05068aa7d0aa"
+          },
+          {
+            "id": 16539003,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/124ab3a5c5f84f859361b2b27b8d5ed8/raw/file.JPG",
+            "order": 16,
+            "angle": 128,
+            "slug": "124ab3a5c5f84f859361b2b27b8d5ed8"
+          },
+          {
+            "id": 16539004,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/2b5debcb90654d4586636854b27fde6d/raw/file.JPG",
+            "order": 17,
+            "angle": 136,
+            "slug": "2b5debcb90654d4586636854b27fde6d"
+          },
+          {
+            "id": 16539005,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/86d751a750ef4860aef425cefdabe57f/raw/file.JPG",
+            "order": 18,
+            "angle": 144,
+            "slug": "86d751a750ef4860aef425cefdabe57f"
+          },
+          {
+            "id": 16539006,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/27c8b7095d394339b2f0ee0684a6f928/raw/file.JPG",
+            "order": 19,
+            "angle": 152,
+            "slug": "27c8b7095d394339b2f0ee0684a6f928"
+          },
+          {
+            "id": 16539007,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/3639833716f54131b9ceb40439cfb8e4/raw/file.JPG",
+            "order": 20,
+            "angle": 160,
+            "slug": "3639833716f54131b9ceb40439cfb8e4"
+          },
+          {
+            "id": 16539008,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/9314352b206d4e1e93999cdf3baf97db/raw/file.JPG",
+            "order": 21,
+            "angle": 168,
+            "slug": "9314352b206d4e1e93999cdf3baf97db"
+          },
+          {
+            "id": 16539009,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/3a2ba64319934113a7baa6aae9420200/raw/file.JPG",
+            "order": 22,
+            "angle": 176,
+            "slug": "3a2ba64319934113a7baa6aae9420200"
+          },
+          {
+            "id": 16539010,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/3bdd807938e0484bb97abd18943c4ce7/raw/file.JPG",
+            "order": 23,
+            "angle": 184,
+            "slug": "3bdd807938e0484bb97abd18943c4ce7"
+          },
+          {
+            "id": 16539011,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/e4debf53e5f844ddbf3440d0e9fc74f8/raw/file.JPG",
+            "order": 24,
+            "angle": 192,
+            "slug": "e4debf53e5f844ddbf3440d0e9fc74f8"
+          },
+          {
+            "id": 16539012,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/199b2595e5ec419084b92cc740065d53/raw/file.JPG",
+            "order": 25,
+            "angle": 200,
+            "slug": "199b2595e5ec419084b92cc740065d53"
+          },
+          {
+            "id": 16539013,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/b8a3af871f3b4ac892a6271958f1b13c/raw/file.JPG",
+            "order": 26,
+            "angle": 208,
+            "slug": "b8a3af871f3b4ac892a6271958f1b13c"
+          },
+          {
+            "id": 16539014,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/825ecf1f71f44c31927f42d2b80da1a6/raw/file.JPG",
+            "order": 27,
+            "angle": 216,
+            "slug": "825ecf1f71f44c31927f42d2b80da1a6"
+          },
+          {
+            "id": 16539015,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/d31d0086302e40ebb8621a74b9161559/raw/file.JPG",
+            "order": 28,
+            "angle": 224,
+            "slug": "d31d0086302e40ebb8621a74b9161559"
+          },
+          {
+            "id": 16539016,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/b24c5bfb411b4c4ead53f9a93beac7d5/raw/file.JPG",
+            "order": 29,
+            "angle": 232,
+            "slug": "b24c5bfb411b4c4ead53f9a93beac7d5"
+          },
+          {
+            "id": 16539017,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/bf1dfd3d74c048d9a37552f68bcbfe30/raw/file.JPG",
+            "order": 30,
+            "angle": 240,
+            "slug": "bf1dfd3d74c048d9a37552f68bcbfe30"
+          },
+          {
+            "id": 16539018,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/6f5ffe9a576c47eb82118010edab788e/raw/file.JPG",
+            "order": 31,
+            "angle": 248,
+            "slug": "6f5ffe9a576c47eb82118010edab788e"
+          },
+          {
+            "id": 16539019,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/b2baa52aab244f5c9f9629bb53de139e/raw/file.JPG",
+            "order": 32,
+            "angle": 256,
+            "slug": "b2baa52aab244f5c9f9629bb53de139e"
+          },
+          {
+            "id": 16539020,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/385ecfc359b4484d9977ab52d58e0b45/raw/file.JPG",
+            "order": 33,
+            "angle": 264,
+            "slug": "385ecfc359b4484d9977ab52d58e0b45"
+          },
+          {
+            "id": 16539021,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/5b79186c1c96481d93b59f9aa51cd499/raw/file.JPG",
+            "order": 34,
+            "angle": 272,
+            "slug": "5b79186c1c96481d93b59f9aa51cd499"
+          },
+          {
+            "id": 16539022,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/c37c1a5e0d1c42d1ac18c7a636e13822/raw/file.JPG",
+            "order": 35,
+            "angle": 280,
+            "slug": "c37c1a5e0d1c42d1ac18c7a636e13822"
+          },
+          {
+            "id": 16539023,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/fbe597b7363941f09dda142e4ff8c2fe/raw/file.JPG",
+            "order": 36,
+            "angle": 288,
+            "slug": "fbe597b7363941f09dda142e4ff8c2fe"
+          },
+          {
+            "id": 16539024,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/4758b7f2821f4872a1baf72eac11bf5c/raw/file.JPG",
+            "order": 37,
+            "angle": 296,
+            "slug": "4758b7f2821f4872a1baf72eac11bf5c"
+          },
+          {
+            "id": 16539025,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/6e0783d26f774f57919ea3292ad98348/raw/file.JPG",
+            "order": 38,
+            "angle": 304,
+            "slug": "6e0783d26f774f57919ea3292ad98348"
+          },
+          {
+            "id": 16539026,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/715f9895a48a43809db6fbeb11e467bb/raw/file.JPG",
+            "order": 39,
+            "angle": 312,
+            "slug": "715f9895a48a43809db6fbeb11e467bb"
+          },
+          {
+            "id": 16539027,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/333da85afad3417695a163c066a5026d/raw/file.JPG",
+            "order": 40,
+            "angle": 320,
+            "slug": "333da85afad3417695a163c066a5026d"
+          },
+          {
+            "id": 16539028,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/e4abdf5b3fcb4ddd81659a9a7f5a1652/raw/file.JPG",
+            "order": 41,
+            "angle": 328,
+            "slug": "e4abdf5b3fcb4ddd81659a9a7f5a1652"
+          },
+          {
+            "id": 16539029,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/4427a1ff74854205997f33a468fb57d3/raw/file.JPG",
+            "order": 42,
+            "angle": 336,
+            "slug": "4427a1ff74854205997f33a468fb57d3"
+          },
+          {
+            "id": 16539030,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/153e85d4f8ce42e192ce77f8ae9093c4/raw/file.JPG",
+            "order": 43,
+            "angle": 344,
+            "slug": "153e85d4f8ce42e192ce77f8ae9093c4"
+          },
+          {
+            "id": 16539031,
+            "uri": "//mda.spinny.com/sp-file-system/public/2024-10-27/08393e4394c84654a32f446bb2651243/raw/file.JPG",
+            "order": 44,
+            "angle": 352,
+            "slug": "08393e4394c84654a32f446bb2651243"
+          }
+        ]
+      }
+    }
+  ],
+  "is_success": true,
+  "status_code": 200
+}
