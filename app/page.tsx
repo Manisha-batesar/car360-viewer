@@ -1,21 +1,82 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
-import { Crumb } from "./components/CarBreadcrumbs";
 import { CarImageCarousel } from "./components/CarImageCarousel";
 import { Viewer360 } from "./components/Car360Viewer";
 import { DataCard } from "./components/SectionCard";
 import { CalculatorConfig, PriceCalculator } from "./components/EmiCalculator";
-import { InfoChip } from "./components/TagChip";
 import { PrimaryButton } from "./components/PrimaryButton";
 import { Skeleton, SkeletonCard, SkeletonImage } from "./components/Skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-// Types following Interface Segregation Principle
+// Types for API response
+type ProductPhoto = {
+  file: {
+    url: string;
+    file_type?: string;
+  };
+  file_label: string;
+  thumbnail?: string;
+};
+
+type ProductPhotos = {
+  images: {
+    exterior: ProductPhoto[];
+    interior: ProductPhoto[];
+    engine: ProductPhoto[];
+    tyres: ProductPhoto[];
+    top_features: ProductPhoto[];
+  };
+  extra: ProductPhoto[];
+};
+
+type ApiCarData = {
+  data: {
+    make: string;
+    model: string;
+    variant: {
+      display_name: string;
+      body_type: string;
+    };
+    make_year: number;
+    make_month: string;
+    mileage: string;
+    fuel_type: string;
+    transmission: string;
+    pricing: {
+      listing_price: {
+        price: string;
+        message: string;
+      };
+      market_price: {
+        price: string;
+        message: string;
+      };
+    };
+    product_photos: ProductPhotos;
+    sold: boolean;
+    booked: boolean;
+    finance: {
+      best: {
+        details: {
+          loan_amount: { min: number; max: number; best: number };
+          roi: number;
+          loan_age: { min: number; max: number; best: number };
+          emi: { best: string };
+        };
+      };
+    };
+    insurance_type: string;
+    insurance_validity_month: string;
+    insurance_validity_year: number;
+    registration_year: number;
+    registration_month: string;
+  };
+};
+
+// Types for processed UI data
 type CarData = {
-  breadcrumbs: Crumb[];
   hero: {
     title: string;
     subtitle: string;
@@ -32,16 +93,105 @@ type CarData = {
   };
   overview: { label: string; value: string }[];
   priceCalculator: CalculatorConfig;
-  similarCars: {
-    id: string;
-    title: string;
-    price: string;
-    emi: string;
-    tags: string[];
-    location: string;
-    image: string;
-  }[];
 };
+
+// Helper to ensure URL has protocol
+const ensureProtocol = (url: string) => {
+  if (url.startsWith("//")) return `https:${url}`;
+  if (!url.startsWith("http")) return `https://${url}`;
+  return url;
+};
+
+// Transform API response to UI data
+function transformApiData(apiData: ApiCarData): CarData {
+  const { data } = apiData;
+  const { product_photos, pricing, finance, variant } = data;
+
+  // Build gallery from exterior images
+  const gallery = product_photos.images.exterior
+    .filter((photo) => photo.file.file_type === ".JPG")
+    .map((photo) => ({
+      src: ensureProtocol(photo.file.url),
+      alt: photo.file_label,
+    }));
+
+  // Build 360 frames from exterior images (for rotation effect)
+  const frames = product_photos.images.exterior
+    .filter((photo) => photo.file.file_type === ".JPG")
+    .map((photo) => ensureProtocol(photo.file.url));
+
+  // Build overview from car data
+  const overview = [
+    { label: "Make Year", value: `${data.make_month} ${data.make_year}` },
+    { label: "Registration", value: `${data.registration_month} ${data.registration_year}` },
+    { label: "Fuel Type", value: data.fuel_type.charAt(0).toUpperCase() + data.fuel_type.slice(1) },
+    { label: "Transmission", value: data.transmission.charAt(0).toUpperCase() + data.transmission.slice(1) },
+    { label: "Kilometers", value: data.mileage },
+    { label: "Insurance", value: `${data.insurance_type} till ${data.insurance_validity_month} ${data.insurance_validity_year}` },
+    { label: "Body Type", value: variant.body_type.toUpperCase() },
+    { label: "Variant", value: variant.display_name },
+  ];
+
+  // Build price calculator config from finance data
+  const financeDetails = finance.best.details;
+  const priceCalculator: CalculatorConfig = {
+    title: "EMI Calculator",
+    hero: {
+      label: "Estimated EMI",
+      perText: "per month",
+      note: "Get pre-approved loan in minutes",
+    },
+    ctaLabel: "Get Loan Approval",
+    interestRate: financeDetails.roi,
+    minPrincipal: financeDetails.loan_amount.min,
+    sliders: {
+      loanAmount: {
+        label: "Loan Amount",
+        min: financeDetails.loan_amount.min,
+        max: financeDetails.loan_amount.max,
+        step: 10000,
+        defaultValue: financeDetails.loan_amount.best,
+      },
+      downPayment: {
+        label: "Down Payment",
+        min: 0,
+        max: financeDetails.loan_amount.max,
+        step: 10000,
+        defaultValue: financeDetails.loan_amount.max - financeDetails.loan_amount.best,
+      },
+      duration: {
+        label: "Loan Tenure",
+        min: financeDetails.loan_age.min * 12,
+        max: financeDetails.loan_age.max * 12,
+        step: 6,
+        defaultValue: financeDetails.loan_age.best * 12,
+      },
+    },
+    disclaimers: [
+      "EMI calculated at " + financeDetails.roi + "% p.a. for illustration purposes",
+      "Actual rates may vary based on credit profile",
+    ],
+  };
+
+  return {
+    hero: {
+      title: `${data.make} ${data.model}`,
+      subtitle: variant.display_name,
+      price: `₹${pricing.listing_price.price}`,
+      soldOut: data.sold,
+      location: "Gurgaon",
+      badge: data.sold ? "Sold" : data.booked ? "Booked" : "Available",
+    },
+    gallery,
+    viewer360: {
+      frames,
+      ctaLabel: "View 360°",
+      helperText: "Drag to rotate",
+    },
+    overview,
+    priceCalculator,
+  };
+}
 
 // Custom hook for data fetching - Single Responsibility
 function useCarData() {
@@ -54,8 +204,9 @@ function useCarData() {
       try {
         const response = await fetch("/api/cars");
         if (!response.ok) throw new Error("Failed to load car details");
-        const payload = await response.json();
-        setCarData(payload.data);
+        const payload: ApiCarData = await response.json();
+        const transformedData = transformApiData(payload);
+        setCarData(transformedData);
       } catch (err) {
         setError((err as Error).message);
       } finally {
@@ -215,74 +366,15 @@ function OverviewSection({ overview }: OverviewSectionProps) {
   );
 }
 
-// Composable Similar Car Card - Single Responsibility
-type SimilarCarCardProps = {
-  car: CarData["similarCars"][0];
-};
-
-function SimilarCarCard({ car }: SimilarCarCardProps) {
-  return (
-    <Card className="flex flex-row gap-4 p-4 transition hover:-translate-y-1 hover:shadow-lg">
-      <div className="relative h-32 w-40 shrink-0 overflow-hidden rounded-xl bg-muted">
-        <Image src={car.image} alt={car.title} fill className="object-cover" />
-      </div>
-      <div className="flex flex-1 flex-col">
-        <h3 className="text-lg font-semibold text-foreground">{car.title}</h3>
-        <p className="text-sm text-muted-foreground">{car.location}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {car.tags.map((tag) => (
-            <InfoChip key={tag} label={tag} />
-          ))}
-        </div>
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <div>
-            <p className="text-lg font-semibold text-foreground">{car.price}</p>
-            <p className="text-xs text-muted-foreground">{car.emi}</p>
-          </div>
-          <PrimaryButton className="px-4 py-2 text-xs">Book now</PrimaryButton>
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-// Composable Similar Cars Section - Single Responsibility
-type SimilarCarsSectionProps = {
-  cars: CarData["similarCars"];
-  sectionRef: React.RefObject<HTMLDivElement | null>;
-};
-
-function SimilarCarsSection({ cars, sectionRef }: SimilarCarsSectionProps) {
-  return (
-    <section ref={sectionRef} className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-semibold text-foreground">Similar cars</h2>
-        <PrimaryButton>View all similar cars</PrimaryButton>
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2">
-        {cars.map((car) => (
-          <SimilarCarCard key={car.id} car={car} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
 // Main Page Component - Composition Root
 export default function Home() {
   const { carData, isLoading, error } = useCarData();
   const [isViewerOpen, setViewerOpen] = useState(false);
   const calculatorRef = useRef<HTMLDivElement | null>(null);
-  const similarCarsRef = useRef<HTMLDivElement | null>(null);
 
   // Scroll handlers
   const scrollToCalculator = () => {
     calculatorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const scrollToSimilarCars = () => {
-    similarCarsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   // Loading state
@@ -295,7 +387,7 @@ export default function Home() {
     return <ErrorState message={error || "Unknown error occurred"} />;
   }
 
-  const { hero, gallery, viewer360, priceCalculator, similarCars, overview } = carData;
+  const { hero, gallery, viewer360, priceCalculator, overview } = carData;
 
   return (
     <main className="mx-auto w-full max-w-6xl min-h-screen space-y-6 sm:space-y-8 lg:space-y-10 px-4 pb-20 pt-4 sm:pt-6">
@@ -311,7 +403,7 @@ export default function Home() {
         <PriceCard
           price={hero.price}
           onCalculateEmi={scrollToCalculator}
-          onViewSimilar={scrollToSimilarCars}
+          onViewSimilar={scrollToCalculator}
         />
       </div>
 
@@ -331,9 +423,6 @@ export default function Home() {
       <div ref={calculatorRef}>
         <PriceCalculator config={priceCalculator} />
       </div>
-
-      {/* Similar Cars */}
-      <SimilarCarsSection cars={similarCars} sectionRef={similarCarsRef} />
     </main>
   );
 }

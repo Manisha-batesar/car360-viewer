@@ -10,7 +10,8 @@ export async function GET() {
     const fileBuffer = await fs.readFile(dataPath, "utf8");
     const data = JSON.parse(fileBuffer);
 
-    return NextResponse.json({ data });
+    // Return the data as-is since it already has the proper structure
+    return NextResponse.json(data);
   } catch (error) {
     console.error("Failed to read car data", error);
     return NextResponse.json(

@@ -1,141 +1,3011 @@
 {
-  "breadcrumbs": [
-    { "label": "Home", "href": "/" },
-    { "label": "Used Cars in Gurgaon", "href": "/used-cars/gurgaon" },
-    { "label": "Mahindra Cars", "href": "/used-cars/gurgaon/mahindra" },
-    {
-      "label": "2021 Mahindra Thar LX 4 STR Hard Top Diesel MT 4WD",
-      "href": "/used-cars/gurgaon/mahindra/thar-2021"
-    }
-  ],
-  "hero": {
-    "title": "2021 Mahindra Thar LX 4 STR Hard Top Diesel MT 4WD",
-    "subtitle": "13K km · Diesel · Manual",
-    "price": "₹13.26 Lakh + 1% TCS",
-    "soldOut": true,
-    "location": "Car Hub, Trillium Avenue, Gurgaon",
-    "badge": "Assured+ · 3 year warranty"
-  },
-  "gallery": [
-    { "alt": "Front three-quarter view", "src": "/images/car1-1.png" },
-    { "alt": "Side profile view", "src": "/images/car1-2.png" },
-    { "alt": "Rear three-quarter view", "src": "/images/car1-3.png" },
-    { "alt": "Interior dashboard", "src": "/images/car1-4.png" },
-    { "alt": "Wheel and tyre close-up", "src": "/images/car1-5.png" },
-    { "alt": "Headlamp detail", "src": "/images/car1-6.png" },
-    { "alt": "Tail lamp detail", "src": "/images/car1-7.png" },
-    { "alt": "Side step detail", "src": "/images/car1-8.png" }
-  ],
-  "viewer360": {
-    "frames": [
-      "/images/car1-1.png",
-      "/images/car1-2.png",
-      "/images/car1-3.png",
-      "/images/car1-4.png",
-      "/images/car1-5.png",
-      "/images/car1-6.png",
-      "/images/car1-7.png",
-      "/images/car1-8.png",
-      "/images/car1-9.png",
-      "/images/car1-10.png",
-      "/images/car1-11.png",
-      "/images/car1-12.png",
-      "/images/car1-13.png",
-      "/images/car1-14.png",
-      "/images/car1-15.png",
-      "/images/car1-16.png",
-      "/images/car1-17.png"
-    ],
-    "ctaLabel": "View 360°",
-    "helperText": "Swipe or drag to rotate the Mahindra Thar smoothly."
-  },
-  "overview": [
-    { "label": "Make Year", "value": "Aug 2021" },
-    { "label": "Registration Year", "value": "Dec 2021" },
-    { "label": "Fuel Type", "value": "Diesel (BSVI)" },
-    { "label": "Km Driven", "value": "13K km" },
-    { "label": "Transmission", "value": "Manual (Regular)" },
-    { "label": "No. of Owner", "value": "1st Owner" },
-    { "label": "Insurance Validity", "value": "Nov 2025" },
-    { "label": "Insurance Type", "value": "Third Party" },
-    { "label": "RTO", "value": "DL3C" },
-    { "label": "Car Location", "value": "Sector-29, Gurgaon" }
-  ],
-  "priceCalculator": {
-    "title": "EMI calculator",
-    "hero": {
-      "label": "EMI starting from",
-      "perText": "per month",
-      "note": "Special rate starting @ 10.99% for Assured+ cars"
+    "data": {
+        "pricing": {
+            "extended_warranty_pricing": {
+                "is_upgrade_cost_present": false,
+                "protect_plus": 19350,
+                "protect": 9675
+            },
+            "listing_price": {
+                "price": "13,26,000",
+                "message": "INCLUDED BENEFITS OF SPINNY ASSURED"
+            },
+            "on_road_price": null,
+            "market_price": {
+                "price": "14,61,600",
+                "message": "SAVE Rs.135600.0 WITH SPINNY ASSURED"
+            }
+        },
+        "price_breakdown_v2": {
+            "show_discounted_pricing": false,
+            "listing_price": 1326000,
+            "listing_price_without_tax": 1313064,
+            "original_price": 1337730,
+            "original_price_without_tax": 1324678,
+            "base_listing_price": 1293564,
+            "discount_price": 0,
+            "discount_percent": 0,
+            "new_discount_amount": 0,
+            "new_discount_percent": 0,
+            "tax_data": {
+                "percentage": "+ 1% TCS",
+                "numeric": "+ ₹12,936 taxes",
+                "percentage_value": 1,
+                "numeric_value": 12936
+            },
+            "original_base_listing_price": 1305178,
+            "original_price_breakdown_present": true,
+            "discounted_price_without_add_on_and_tax": 1293564,
+            "discounted_price_without_add_on_tax": 1306500,
+            "is_manual_discount_change": true,
+            "is_same_listing_price_update": false,
+            "base_add_on_data_list": [
+                {
+                    "name": "base_add_on",
+                    "display_name": "RC transfer, insurance & more",
+                    "value": 19500,
+                    "round_off_value": 19000,
+                    "infotip": true,
+                    "on_click": [
+                        {
+                            "name": "rc_transfer",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "RC transfer facilitation",
+                            "value": 4000,
+                            "order": 5
+                        },
+                        {
+                            "name": "engine_size_cost",
+                            "description": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "infotip": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "display_name": "Third party insurance",
+                            "value": 9800,
+                            "order": 7
+                        },
+                        {
+                            "name": "cleaning",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Car cleaning & dry cleaning",
+                            "value": 1000,
+                            "order": 10
+                        },
+                        {
+                            "name": "servicing_cost",
+                            "description": "Oil and air filter change, wheel balancing and alignment",
+                            "infotip": null,
+                            "display_name": "Servicing cost",
+                            "value": 3500,
+                            "order": 15
+                        },
+                        {
+                            "name": "fastag",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "FASTag cost",
+                            "value": 200,
+                            "order": 20
+                        },
+                        {
+                            "name": "road_side_assistance",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "Roadside assistance cost",
+                            "value": 500,
+                            "order": 25
+                        },
+                        {
+                            "name": "fuel_cost",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Fuel top-up",
+                            "value": 500,
+                            "order": 30
+                        }
+                    ]
+                },
+                {
+                    "name": "fixes_and_upgrades",
+                    "display_name": "Fixes & upgrades",
+                    "value": "included",
+                    "infotip": true,
+                    "on_click": null
+                }
+            ],
+            "original_base_add_on_data_list": [
+                {
+                    "name": "base_add_on",
+                    "display_name": "RC transfer, insurance & more",
+                    "value": 19500,
+                    "round_off_value": 19000,
+                    "infotip": true,
+                    "on_click": [
+                        {
+                            "name": "rc_transfer",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "RC transfer facilitation",
+                            "value": 4000,
+                            "order": 5
+                        },
+                        {
+                            "name": "engine_size_cost",
+                            "description": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "infotip": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "display_name": "Third party insurance",
+                            "value": 9800,
+                            "order": 7
+                        },
+                        {
+                            "name": "cleaning",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Car cleaning & dry cleaning",
+                            "value": 1000,
+                            "order": 10
+                        },
+                        {
+                            "name": "servicing_cost",
+                            "description": "Oil and air filter change, wheel balancing and alignment",
+                            "infotip": null,
+                            "display_name": "Servicing cost",
+                            "value": 3500,
+                            "order": 15
+                        },
+                        {
+                            "name": "fastag",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "FASTag cost",
+                            "value": 200,
+                            "order": 20
+                        },
+                        {
+                            "name": "road_side_assistance",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "Roadside assistance cost",
+                            "value": 500,
+                            "order": 25
+                        },
+                        {
+                            "name": "fuel_cost",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Fuel top-up",
+                            "value": 500,
+                            "order": 30
+                        }
+                    ]
+                },
+                {
+                    "name": "fixes_and_upgrades",
+                    "display_name": "Fixes & upgrades",
+                    "value": "included",
+                    "infotip": true,
+                    "on_click": null
+                }
+            ],
+            "tax_add_on_data_list": [
+                {
+                    "name": "tcs",
+                    "description": "This amount will come back to you as a tax credit",
+                    "infotip": "Under the section 206C, buyers must pay 1% tax to the government on cars priced over ₹10 lakh. After filing ITR, it will appear as tax credit on Form 26AS.",
+                    "display_name": "TCS (Tax Collected at Source) - 1%",
+                    "value": 12936,
+                    "order": 100
+                }
+            ],
+            "base_plus_tax_add_ons": [
+                {
+                    "name": "base_add_on",
+                    "display_name": "RC transfer, insurance & more",
+                    "value": 19500,
+                    "round_off_value": 19000,
+                    "infotip": true,
+                    "on_click": [
+                        {
+                            "name": "rc_transfer",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "RC transfer facilitation",
+                            "value": 4000,
+                            "order": 5
+                        },
+                        {
+                            "name": "engine_size_cost",
+                            "description": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "infotip": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "display_name": "Third party insurance",
+                            "value": 9800,
+                            "order": 7
+                        },
+                        {
+                            "name": "cleaning",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Car cleaning & dry cleaning",
+                            "value": 1000,
+                            "order": 10
+                        },
+                        {
+                            "name": "servicing_cost",
+                            "description": "Oil and air filter change, wheel balancing and alignment",
+                            "infotip": null,
+                            "display_name": "Servicing cost",
+                            "value": 3500,
+                            "order": 15
+                        },
+                        {
+                            "name": "fastag",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "FASTag cost",
+                            "value": 200,
+                            "order": 20
+                        },
+                        {
+                            "name": "road_side_assistance",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "Roadside assistance cost",
+                            "value": 500,
+                            "order": 25
+                        },
+                        {
+                            "name": "fuel_cost",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Fuel top-up",
+                            "value": 500,
+                            "order": 30
+                        }
+                    ]
+                },
+                {
+                    "name": "fixes_and_upgrades",
+                    "display_name": "Fixes & upgrades",
+                    "value": "included",
+                    "infotip": true,
+                    "on_click": null
+                },
+                {
+                    "name": "tcs",
+                    "description": "This amount will come back to you as a tax credit",
+                    "infotip": "Under the section 206C, buyers must pay 1% tax to the government on cars priced over ₹10 lakh. After filing ITR, it will appear as tax credit on Form 26AS.",
+                    "display_name": "TCS (Tax Collected at Source) - 1%",
+                    "value": 12936,
+                    "order": 100
+                }
+            ],
+            "original_base_plus_tax_add_ons": [
+                {
+                    "name": "base_add_on",
+                    "display_name": "RC transfer, insurance & more",
+                    "value": 32552,
+                    "round_off_value": 32000,
+                    "infotip": true,
+                    "on_click": [
+                        {
+                            "name": "rc_transfer",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "RC transfer facilitation",
+                            "value": 4000,
+                            "order": 5
+                        },
+                        {
+                            "name": "engine_size_cost",
+                            "description": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "infotip": "To purchase comprehensive insurance, please contact our support team. It typically costs 1-2% of the car price.",
+                            "display_name": "Third party insurance",
+                            "value": 9800,
+                            "order": 7
+                        },
+                        {
+                            "name": "cleaning",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Car cleaning & dry cleaning",
+                            "value": 1000,
+                            "order": 10
+                        },
+                        {
+                            "name": "servicing_cost",
+                            "description": "Oil and air filter change, wheel balancing and alignment",
+                            "infotip": null,
+                            "display_name": "Servicing cost",
+                            "value": 3500,
+                            "order": 15
+                        },
+                        {
+                            "name": "fastag",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "FASTag cost",
+                            "value": 200,
+                            "order": 20
+                        },
+                        {
+                            "name": "road_side_assistance",
+                            "description": null,
+                            "infotip": null,
+                            "display_name": "Roadside assistance cost",
+                            "value": 500,
+                            "order": 25
+                        },
+                        {
+                            "name": "fuel_cost",
+                            "description": "Upon delivery",
+                            "infotip": null,
+                            "display_name": "Fuel top-up",
+                            "value": 500,
+                            "order": 30
+                        },
+                        {
+                            "name": "tcs",
+                            "description": "This amount will come back to you as a tax credit",
+                            "infotip": "Under the section 206C, buyers must pay 1% tax to the government on cars priced over ₹10 lakh. After filing ITR, it will appear as tax credit on Form 26AS.",
+                            "display_name": "TCS (Tax Collected at Source) - 1%",
+                            "value": 13052,
+                            "order": 100
+                        }
+                    ]
+                },
+                {
+                    "name": "fixes_and_upgrades",
+                    "display_name": "Fixes & upgrades",
+                    "value": "included",
+                    "infotip": true,
+                    "on_click": null
+                }
+            ],
+            "discount_data_list": [
+                {
+                    "name": "subtotal",
+                    "infotip": false,
+                    "display_name": "Subtotal",
+                    "value": 1337730,
+                    "heading": true
+                },
+                {
+                    "name": "price_drop",
+                    "infotip": false,
+                    "display_name": "Price drop",
+                    "value": 11730
+                },
+                {
+                    "name": "discount_price",
+                    "infotip": false,
+                    "display_name": "Final payable amount",
+                    "value": 1326000,
+                    "heading": true
+                }
+            ],
+            "discount_without_tax_data_list": [
+                {
+                    "name": "subtotal",
+                    "infotip": false,
+                    "display_name": "Subtotal",
+                    "value": 1337730,
+                    "heading": true
+                },
+                {
+                    "name": "price_drop",
+                    "infotip": false,
+                    "display_name": "Price drop",
+                    "value": 24666
+                },
+                {
+                    "name": "discount_price",
+                    "infotip": false,
+                    "display_name": "Discounted price",
+                    "value": 1313064,
+                    "heading": true
+                }
+            ]
+        },
+        "discount_list": [],
+        "discount": {
+            "value": 0
+        },
+        "booked": false,
+        "sold": true,
+        "upcoming": false,
+        "on_hold": false,
+        "hold_end_time": null,
+        "tag_status": null,
+        "make": "Mahindra",
+        "model": "Thar",
+        "variant": {
+            "id": 7850,
+            "display_name": "LX 4 STR Hard Top Diesel MT 4WD",
+            "full_name": "mahindra Thar LX 4 STR Hard Top Diesel MT 4WD",
+            "body_type": "suv"
+        },
+        "mileage": "13,170",
+        "round_off_mileage": "13K",
+        "make_year": 2021,
+        "make_month": "Aug",
+        "registration_year": 2021,
+        "registration_month": "Dec",
+        "price": "13,26,000",
+        "buy_back_pricing": {
+            "12": {
+                "monthly": 41167,
+                "value": 832000
+            },
+            "24": {
+                "monthly": 25500,
+                "value": 714000
+            },
+            "36": {
+                "monthly": 17583,
+                "value": 693000
+            },
+            "thirty_six_months_buyback_cost": 5000,
+            "availability": true
+        },
+        "inspection_report": {
+            "report": {
+                "summary": {
+                    "is_accidental": false
+                },
+                "sections": [
+                    {
+                        "data": [
+                            {
+                                "data": [
+                                    {
+                                        "icon": "top_variant",
+                                        "tag": "metadata",
+                                        "value": "Premium variant"
+                                    },
+                                    {
+                                        "icon": "comfort",
+                                        "tag": "catalogue",
+                                        "value": "Equipped with cruise-control"
+                                    },
+                                    {
+                                        "icon": "safety",
+                                        "tag": "catalogue",
+                                        "value": "Comes with airbags"
+                                    },
+                                    {
+                                        "icon": "entertainment",
+                                        "tag": "catalogue",
+                                        "value": "Comes with an integrated in-dash music system"
+                                    },
+                                    {
+                                        "icon": "entertainment",
+                                        "tag": "catalogue",
+                                        "value": "Has touch screen infotainment / touch screen music system"
+                                    }
+                                ],
+                                "name": "Highlights"
+                            },
+                            {
+                                "data": [
+                                    {
+                                        "images": [
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/8f26603bdb704deba82249b0d21c96f6/raw/7430696_undefined_1730028067109.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/63bb272c5b234a109d81aab697911792/raw/7430696_undefined_1730028074217.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Front Left Door has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/9179b872dd4c4832a7fbf19a35a184b2/raw/7430696_undefined_1730027824403.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eb2c00ad5ab84bf4aa3968869d93c0af/raw/7430696_undefined_1730027828041.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/e04a4db5b0c44e9dbadb9892b1d672d9/raw/7430696_undefined_1730027835439.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Bonnet has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/37205e36a32c40dba9df269b95162860/raw/7430696_undefined_1730028007856.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/d17274b56c50499c91fe32db0e18baad/raw/7430696_undefined_1730028020826.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Front Left Door has minor dent"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/87e070fefb3745808f831564a62fe846/raw/7430696_undefined_1730027956335.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/ef00dba7799746058dd7db1417daf290/raw/7430696_undefined_1730027963815.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Rear Bumper has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/acae123fa057480381f2505ad56f4016/raw/7430696_undefined_1730027851644.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eeecec8b2d29443fbc924c6dd176506e/raw/7430696_undefined_1730027857809.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Front Bumper has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/c6fcc0708ba540089ff071e7645f2f87/raw/7430696_undefined_1730027917345.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/f0ec784d75f74c63bf73ee12100e08df/raw/7430696_undefined_1730027931257.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/811cab49ebb546f69372774a425d5d20/raw/7430696_undefined_1730027936908.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Right Quarter Panel has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/a79cb3c5c58a4751833ffbabf03e9be1/raw/7430696_undefined_1730027985136.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Left Quarter Panel has minor dent"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/32cdd32e1955423eb7a70e5f6a86c0c8/raw/7430696_undefined_1730027809516.jpg"
+                                                    }
+                                                ],
+                                                "statement": "Bonnet has minor dent"
+                                            }
+                                        ],
+                                        "statement": [
+                                            "5 Components have minor scratches",
+                                            "3 Components have minor dent"
+                                        ],
+                                        "images_count": 16,
+                                        "section": "Exterior",
+                                        "subSection": "Body Panels",
+                                        "budget": {
+                                            "subStatement": null,
+                                            "isBudget": false,
+                                            "statement": null
+                                        }
+                                    },
+                                    {
+                                        "images": [],
+                                        "statement": [
+                                            "Left SVM Cover has minor scratches"
+                                        ],
+                                        "images_count": 0,
+                                        "section": "Exterior",
+                                        "subSection": "Glasses & Mirrors",
+                                        "budget": {
+                                            "subStatement": null,
+                                            "isBudget": false,
+                                            "statement": null
+                                        }
+                                    }
+                                ],
+                                "name": "Imperfections"
+                            },
+                            {
+                                "data": [
+                                    {
+                                        "images": [],
+                                        "statement": [
+                                            "4 Components are repaired & repainted"
+                                        ],
+                                        "images_count": 0,
+                                        "section": "Exterior",
+                                        "subSection": "Body Panels",
+                                        "budget": {
+                                            "subStatement": null,
+                                            "isBudget": false,
+                                            "statement": null
+                                        }
+                                    }
+                                ],
+                                "name": "Fixed"
+                            },
+                            {
+                                "data": [],
+                                "total_cost": null,
+                                "name": "Fixes we recommended"
+                            }
+                        ],
+                        "name": "Overview",
+                        "position": 1
+                    },
+                    {
+                        "summary": {
+                            "total_fixed": 0,
+                            "total_imperfection": 0
+                        },
+                        "issue_state": [],
+                        "buckets": [
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Engine Assembly",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "No overheating, misfiring or blue/grey/white smoke.",
+                                    "No back compression."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Air Supply System",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 3,
+                                "tested_ok": [
+                                    "No leaks in gaskets or seals. Throttle body is clean. "
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Fuel Supply System",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 4,
+                                "tested_ok": [
+                                    "No leaks found in fuel tank, fuel lines, or rails."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Exhaust System",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 5,
+                                "tested_ok": [
+                                    "No leaks or damages."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Ignition System",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 6,
+                                "tested_ok": [
+                                    "No wiring damages. Battery and charging voltage is in acceptable range.",
+                                    "Alternator and starter motor have no issues."
+                                ]
+                            }
+                        ],
+                        "name": "Engine & Peripherals",
+                        "position": 2,
+                        "display_name": "Engine",
+                        "tyre_life": []
+                    },
+                    {
+                        "summary": {
+                            "total_fixed": 0,
+                            "total_imperfection": 0
+                        },
+                        "issue_state": [],
+                        "buckets": [
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Transmission",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "No leaks from gearbox.",
+                                    "No issues in shifting gears."
+                                ]
+                            }
+                        ],
+                        "name": "Drivetrain",
+                        "position": 3,
+                        "display_name": "Drivetrain",
+                        "tyre_life": []
+                    },
+                    {
+                        "summary": {
+                            "total_fixed": 0,
+                            "total_imperfection": 0
+                        },
+                        "issue_state": [],
+                        "buckets": [
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Core Structure",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "No corrosion or crack in any of the components."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Support Structure",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 2,
+                                "tested_ok": [
+                                    "No corrosion or crack in any of the components."
+                                ]
+                            }
+                        ],
+                        "name": "Body Structure (Chassis)",
+                        "position": 4,
+                        "display_name": "Body Structure",
+                        "tyre_life": []
+                    },
+                    {
+                        "summary": {
+                            "total_fixed": 1,
+                            "total_imperfection": 3
+                        },
+                        "issue_state": [],
+                        "buckets": [
+                            {
+                                "components": [
+                                    {
+                                        "issue_id": 10,
+                                        "terminating_bucket": [
+                                            {
+                                                "related_media": [],
+                                                "name": "Front Bumper",
+                                                "statement": "Front Bumper is repaired & repainted"
+                                            },
+                                            {
+                                                "related_media": [],
+                                                "name": "Rear Bumper",
+                                                "statement": "Rear Bumper is repaired & repainted"
+                                            },
+                                            {
+                                                "related_media": [],
+                                                "name": "Front Right Door",
+                                                "statement": "Front Right Door is repaired & repainted"
+                                            },
+                                            {
+                                                "related_media": [],
+                                                "name": "Right Quarter Panel",
+                                                "statement": "Right Quarter Panel is repaired & repainted"
+                                            }
+                                        ],
+                                        "name": "Repaired & Repainted",
+                                        "statement": null,
+                                        "issue_info_tag": null,
+                                        "outcome": "fixed"
+                                    },
+                                    {
+                                        "issue_id": 57,
+                                        "terminating_bucket": [
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/32cdd32e1955423eb7a70e5f6a86c0c8/raw/7430696_undefined_1730027809516.jpg"
+                                                    }
+                                                ],
+                                                "name": "Bonnet",
+                                                "statement": "Bonnet has minor dent"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/37205e36a32c40dba9df269b95162860/raw/7430696_undefined_1730028007856.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/d17274b56c50499c91fe32db0e18baad/raw/7430696_undefined_1730028020826.jpg"
+                                                    }
+                                                ],
+                                                "name": "Front Left Door",
+                                                "statement": "Front Left Door has minor dent"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/a79cb3c5c58a4751833ffbabf03e9be1/raw/7430696_undefined_1730027985136.jpg"
+                                                    }
+                                                ],
+                                                "name": "Left Quarter Panel",
+                                                "statement": "Left Quarter Panel has minor dent"
+                                            }
+                                        ],
+                                        "name": "Minor Dent",
+                                        "statement": null,
+                                        "issue_info_tag": null,
+                                        "outcome": "Imperfection"
+                                    },
+                                    {
+                                        "issue_id": 3455,
+                                        "terminating_bucket": [
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/9179b872dd4c4832a7fbf19a35a184b2/raw/7430696_undefined_1730027824403.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eb2c00ad5ab84bf4aa3968869d93c0af/raw/7430696_undefined_1730027828041.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/e04a4db5b0c44e9dbadb9892b1d672d9/raw/7430696_undefined_1730027835439.jpg"
+                                                    }
+                                                ],
+                                                "name": "Bonnet",
+                                                "statement": "Bonnet has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/acae123fa057480381f2505ad56f4016/raw/7430696_undefined_1730027851644.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eeecec8b2d29443fbc924c6dd176506e/raw/7430696_undefined_1730027857809.jpg"
+                                                    }
+                                                ],
+                                                "name": "Front Bumper",
+                                                "statement": "Front Bumper has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/87e070fefb3745808f831564a62fe846/raw/7430696_undefined_1730027956335.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/ef00dba7799746058dd7db1417daf290/raw/7430696_undefined_1730027963815.jpg"
+                                                    }
+                                                ],
+                                                "name": "Rear Bumper",
+                                                "statement": "Rear Bumper has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/8f26603bdb704deba82249b0d21c96f6/raw/7430696_undefined_1730028067109.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/63bb272c5b234a109d81aab697911792/raw/7430696_undefined_1730028074217.jpg"
+                                                    }
+                                                ],
+                                                "name": "Front Left Door",
+                                                "statement": "Front Left Door has minor scratches"
+                                            },
+                                            {
+                                                "related_media": [
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/c6fcc0708ba540089ff071e7645f2f87/raw/7430696_undefined_1730027917345.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/f0ec784d75f74c63bf73ee12100e08df/raw/7430696_undefined_1730027931257.jpg"
+                                                    },
+                                                    {
+                                                        "media_type": "IMAGE",
+                                                        "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/811cab49ebb546f69372774a425d5d20/raw/7430696_undefined_1730027936908.jpg"
+                                                    }
+                                                ],
+                                                "name": "Right Quarter Panel",
+                                                "statement": "Right Quarter Panel has minor scratches"
+                                            }
+                                        ],
+                                        "name": "Minor Scratches",
+                                        "statement": null,
+                                        "issue_info_tag": null,
+                                        "outcome": "Imperfection"
+                                    }
+                                ],
+                                "bucket_summary": [
+                                    "5 Components have minor scratches",
+                                    "3 Components have minor dent",
+                                    "4 Components are repaired & repainted"
+                                ],
+                                "name": "Body Panels",
+                                "image_count": {
+                                    "imperfection_image_count": 16,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "No corrosion in the panels."
+                                ]
+                            },
+                            {
+                                "components": [
+                                    {
+                                        "issue_id": 1476,
+                                        "terminating_bucket": [
+                                            {
+                                                "related_media": [],
+                                                "name": "Left SVM Cover",
+                                                "statement": "Left SVM Cover has minor scratches"
+                                            }
+                                        ],
+                                        "name": "Minor Scratches",
+                                        "statement": null,
+                                        "issue_info_tag": null,
+                                        "outcome": "Imperfection"
+                                    }
+                                ],
+                                "bucket_summary": [
+                                    "Left SVM Cover has minor scratches"
+                                ],
+                                "name": "Glasses & Mirrors",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 2,
+                                "tested_ok": [
+                                    "No chipping or cracks."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Standard Fitments & Features",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 3,
+                                "tested_ok": [
+                                    "All electric/electronic components are functioning properly."
+                                ]
+                            }
+                        ],
+                        "name": "Exterior",
+                        "position": 5,
+                        "display_name": "Exterior",
+                        "tyre_life": []
+                    },
+                    {
+                        "summary": {
+                            "total_fixed": 0,
+                            "total_imperfection": 0
+                        },
+                        "issue_state": [],
+                        "buckets": [
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Air Conditioning System",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "Compressor is working properly.",
+                                    "No leaks/damages were found in the system.",
+                                    "Cooling/Heating functions are working effectively."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Standard Fitments & Features",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 2,
+                                "tested_ok": [
+                                    "Central locking is functioning properly.",
+                                    "All interior lights are working properly.",
+                                    "All speakers and controls function properly. "
+                                ]
+                            }
+                        ],
+                        "name": "Interior",
+                        "position": 6,
+                        "display_name": "Interior",
+                        "tyre_life": []
+                    },
+                    {
+                        "summary": {
+                            "total_fixed": 0,
+                            "total_imperfection": 0
+                        },
+                        "issue_state": [],
+                        "buckets": [
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Brakes",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "No damage on disc/drum brakes. Hoses/lines have no leaks/cracks.",
+                                    "No squealing/screeching noise while driving. "
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Steering",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 2,
+                                "tested_ok": [
+                                    "No leaks or damages in Steering Rack.",
+                                    "No performance issues in steering components."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Suspension",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 3,
+                                "tested_ok": [
+                                    "No play/cracks in ball joints & bushes.",
+                                    "No leakages in shocks or struts."
+                                ]
+                            }
+                        ],
+                        "name": "Mechanical",
+                        "position": 7,
+                        "display_name": "Mechanical",
+                        "tyre_life": []
+                    },
+                    {
+                        "summary": {
+                            "total_fixed": 0,
+                            "total_imperfection": 0
+                        },
+                        "issue_state": [],
+                        "buckets": [
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Tyres",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "No bulge or uneven wear."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Wheels",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 2,
+                                "tested_ok": [
+                                    "No cracks. Size is ok."
+                                ]
+                            }
+                        ],
+                        "name": "Wheels & Tyres",
+                        "position": 8,
+                        "display_name": "Wheels & Tyres",
+                        "tyre_life": [
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/15a6398dd0ed4b54ab676e9c1700ae94/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Right Front Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/fc03208e2d51471184f26568c83698ed/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Left Front Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/1f8664a37a844ca8967522e249509d16/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Right Rear Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/b69606b163c74d87a3eac19804ec5a0f/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Left Rear Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/67cfa5e7363c42e3a53bc527f372b84e/raw/file.JPG",
+                                "km_driven": 50000,
+                                "tyre_percentage": 95,
+                                "tyre_name": "Spare Tyre"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "inspection_report_v2": {
+            "inspection_report_summary": {
+                "inspection_points": {
+                    "car_condition": {
+                        "data": [
+                            {
+                                "no_of_parts": 0,
+                                "name": "core_structure_intact",
+                                "display_name": "Core Structure Intact",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 0,
+                                "name": "non-tampered_odometer",
+                                "display_name": "Non-tampered odometer",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 0,
+                                "name": "non_flooded",
+                                "display_name": "Non Flooded",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 0,
+                                "name": "engine",
+                                "display_name": "Engine",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 0,
+                                "name": "drivetrain",
+                                "display_name": "Drivetrain",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 0,
+                                "name": "body_structure",
+                                "display_name": "Body Structure",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 0,
+                                "name": "mechanical",
+                                "display_name": "Mechanical",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 0,
+                                "name": "interior",
+                                "display_name": "Interior",
+                                "type": "tested_ok",
+                                "priority": null
+                            },
+                            {
+                                "no_of_parts": 3,
+                                "name": "minor_dent",
+                                "display_name": "Minor Dent",
+                                "type": "imperfections",
+                                "priority": "minor"
+                            },
+                            {
+                                "no_of_parts": 6,
+                                "name": "minor_scratches",
+                                "display_name": "Minor Scratches",
+                                "type": "imperfections",
+                                "priority": "minor"
+                            }
+                        ],
+                        "name": "car_condition",
+                        "statement": "Based on 200 points inspection"
+                    },
+                    "fixes_done": {
+                        "data": [
+                            {
+                                "no_of_parts": 4,
+                                "name": "Repaired & Repainted"
+                            }
+                        ],
+                        "name": "fixes_done",
+                        "statement": "Quality-driven fixes and upgrades"
+                    },
+                    "customised_accessories": {
+                        "data": [],
+                        "name": "customised_accessories",
+                        "statement": "This car comes with additional customised features beyond original specifications."
+                    },
+                    "tyre_life_remaining": {
+                        "data": [
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/15a6398dd0ed4b54ab676e9c1700ae94/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Right Front Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/fc03208e2d51471184f26568c83698ed/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Left Front Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/1f8664a37a844ca8967522e249509d16/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Right Rear Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/b69606b163c74d87a3eac19804ec5a0f/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Left Rear Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/67cfa5e7363c42e3a53bc527f372b84e/raw/file.JPG",
+                                "km_driven": 50000,
+                                "tyre_percentage": 95,
+                                "tyre_name": "Spare Tyre"
+                            }
+                        ],
+                        "name": "tyre_life_remaining"
+                    }
+                }
+            },
+            "inspection_report_detail": {
+                "highlights": {
+                    "data": [
+                        {
+                            "icon": "top_variant",
+                            "tag": "metadata",
+                            "value": "Premium variant"
+                        },
+                        {
+                            "icon": "comfort",
+                            "tag": "catalogue",
+                            "value": "Equipped with cruise-control"
+                        },
+                        {
+                            "icon": "safety",
+                            "tag": "catalogue",
+                            "value": "Comes with airbags"
+                        },
+                        {
+                            "icon": "entertainment",
+                            "tag": "catalogue",
+                            "value": "Comes with an integrated in-dash music system"
+                        },
+                        {
+                            "icon": "entertainment",
+                            "tag": "catalogue",
+                            "value": "Has touch screen infotainment / touch screen music system"
+                        }
+                    ],
+                    "name": "highlights"
+                },
+                "report": {
+                    "car_condition": {
+                        "engine": {
+                            "summary": {
+                                "total_fixed": 0,
+                                "total_imperfection": 0
+                            },
+                            "issue_state": [],
+                            "data": [
+                                {
+                                    "name": "Engine Assembly",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No overheating, misfiring or blue/grey/white smoke.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "No back compression.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Air Supply System",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No leaks in gaskets or seals. Throttle body is clean. ",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "CNG",
+                                    "section_data": []
+                                },
+                                {
+                                    "name": "Fuel Supply System",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No leaks found in fuel tank, fuel lines, or rails.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Exhaust System",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No leaks or damages.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Ignition System",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No wiring damages. Battery and charging voltage is in acceptable range.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "Alternator and starter motor have no issues.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "buckets": [
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Engine Assembly",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 1,
+                                    "tested_ok": [
+                                        "No overheating, misfiring or blue/grey/white smoke.",
+                                        "No back compression."
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Air Supply System",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 3,
+                                    "tested_ok": [
+                                        "No leaks in gaskets or seals. Throttle body is clean. "
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "CNG",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 4,
+                                    "tested_ok": []
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Fuel Supply System",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 5,
+                                    "tested_ok": [
+                                        "No leaks found in fuel tank, fuel lines, or rails."
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Exhaust System",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 6,
+                                    "tested_ok": [
+                                        "No leaks or damages."
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Ignition System",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 7,
+                                    "tested_ok": [
+                                        "No wiring damages. Battery and charging voltage is in acceptable range.",
+                                        "Alternator and starter motor have no issues."
+                                    ]
+                                }
+                            ],
+                            "name": "Engine & Peripherals",
+                            "statement": "Detailed checks on engine health, air & fuel supply, exhaust, and ignition systems.",
+                            "position": 1,
+                            "display_name": "engine",
+                            "perks": null,
+                            "tyre_life": [],
+                            "status": []
+                        },
+                        "drivetrain": {
+                            "summary": {
+                                "total_fixed": 0,
+                                "total_imperfection": 0
+                            },
+                            "issue_state": [],
+                            "data": [
+                                {
+                                    "name": "Transmission",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No leaks from gearbox.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "No issues in shifting gears.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "buckets": [
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Transmission",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 1,
+                                    "tested_ok": [
+                                        "No leaks from gearbox.",
+                                        "No issues in shifting gears."
+                                    ]
+                                }
+                            ],
+                            "name": "Drivetrain",
+                            "statement": "Check out transmission details.",
+                            "position": 2,
+                            "display_name": "drivetrain",
+                            "perks": null,
+                            "tyre_life": [],
+                            "status": []
+                        },
+                        "body_structure": {
+                            "summary": {
+                                "total_fixed": 0,
+                                "total_imperfection": 0
+                            },
+                            "issue_state": [],
+                            "data": [
+                                {
+                                    "name": "Core Structure",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No corrosion or crack in any of the components.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Support Structure",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No corrosion or crack in any of the components.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "buckets": [
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Core Structure",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 1,
+                                    "tested_ok": [
+                                        "No corrosion or crack in any of the components."
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Support Structure",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 2,
+                                    "tested_ok": [
+                                        "No corrosion or crack in any of the components."
+                                    ]
+                                }
+                            ],
+                            "name": "Body Structure (Chassis)",
+                            "statement": "Covers core and support structures - the framework ensuring safety and strength.",
+                            "position": 3,
+                            "display_name": "body_structure",
+                            "perks": null,
+                            "tyre_life": [],
+                            "status": []
+                        },
+                        "mechanical": {
+                            "summary": {
+                                "total_fixed": 0,
+                                "total_imperfection": 0
+                            },
+                            "issue_state": [],
+                            "data": [
+                                {
+                                    "name": "Brakes",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No damage on disc/drum brakes. Hoses/lines have no leaks/cracks.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "No squealing/screeching noise while driving. ",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Steering",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No performance issues in steering components.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "No leaks or damages in Steering Rack.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Suspension",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No play/cracks in ball joints & bushes.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "No leakages in shocks or struts.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "buckets": [
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Brakes",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 1,
+                                    "tested_ok": [
+                                        "No damage on disc/drum brakes. Hoses/lines have no leaks/cracks.",
+                                        "No squealing/screeching noise while driving. "
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Steering",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 2,
+                                    "tested_ok": [
+                                        "No performance issues in steering components.",
+                                        "No leaks or damages in Steering Rack."
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Suspension",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 3,
+                                    "tested_ok": [
+                                        "No play/cracks in ball joints & bushes.",
+                                        "No leakages in shocks or struts."
+                                    ]
+                                }
+                            ],
+                            "name": "Mechanical",
+                            "statement": "Covers brakes, steering, and suspension for optimal mechanical performance.",
+                            "position": 4,
+                            "display_name": "mechanical",
+                            "perks": null,
+                            "tyre_life": [],
+                            "status": []
+                        },
+                        "exterior": {
+                            "summary": {
+                                "total_fixed": 1,
+                                "total_imperfection": 3
+                            },
+                            "issue_state": [],
+                            "data": [
+                                {
+                                    "name": "Body Panels",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No corrosion in the panels.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/32cdd32e1955423eb7a70e5f6a86c0c8/raw/7430696_undefined_1730027809516.jpg"
+                                                }
+                                            ],
+                                            "statement": "Bonnet has minor dent",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/37205e36a32c40dba9df269b95162860/raw/7430696_undefined_1730028007856.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/d17274b56c50499c91fe32db0e18baad/raw/7430696_undefined_1730028020826.jpg"
+                                                }
+                                            ],
+                                            "statement": "Front Left Door has minor dent",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/a79cb3c5c58a4751833ffbabf03e9be1/raw/7430696_undefined_1730027985136.jpg"
+                                                }
+                                            ],
+                                            "statement": "Left Quarter Panel has minor dent",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/9179b872dd4c4832a7fbf19a35a184b2/raw/7430696_undefined_1730027824403.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eb2c00ad5ab84bf4aa3968869d93c0af/raw/7430696_undefined_1730027828041.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/e04a4db5b0c44e9dbadb9892b1d672d9/raw/7430696_undefined_1730027835439.jpg"
+                                                }
+                                            ],
+                                            "statement": "Bonnet has minor scratches",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/acae123fa057480381f2505ad56f4016/raw/7430696_undefined_1730027851644.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eeecec8b2d29443fbc924c6dd176506e/raw/7430696_undefined_1730027857809.jpg"
+                                                }
+                                            ],
+                                            "statement": "Front Bumper has minor scratches",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/87e070fefb3745808f831564a62fe846/raw/7430696_undefined_1730027956335.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/ef00dba7799746058dd7db1417daf290/raw/7430696_undefined_1730027963815.jpg"
+                                                }
+                                            ],
+                                            "statement": "Rear Bumper has minor scratches",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/8f26603bdb704deba82249b0d21c96f6/raw/7430696_undefined_1730028067109.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/63bb272c5b234a109d81aab697911792/raw/7430696_undefined_1730028074217.jpg"
+                                                }
+                                            ],
+                                            "statement": "Front Left Door has minor scratches",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/c6fcc0708ba540089ff071e7645f2f87/raw/7430696_undefined_1730027917345.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/f0ec784d75f74c63bf73ee12100e08df/raw/7430696_undefined_1730027931257.jpg"
+                                                },
+                                                {
+                                                    "media_type": "IMAGE",
+                                                    "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/811cab49ebb546f69372774a425d5d20/raw/7430696_undefined_1730027936908.jpg"
+                                                }
+                                            ],
+                                            "statement": "Right Quarter Panel has minor scratches",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Glasses & Mirrors",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "No chipping or cracks.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "Left SVM Cover has minor scratches",
+                                            "more_info": null,
+                                            "type": "imperfection",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Standard Fitments & Features",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "All electric/electronic components are functioning properly.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "buckets": [
+                                {
+                                    "components": [
+                                        {
+                                            "issue_id": 57,
+                                            "terminating_bucket": [
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/32cdd32e1955423eb7a70e5f6a86c0c8/raw/7430696_undefined_1730027809516.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Bonnet",
+                                                    "statement": "Bonnet has minor dent"
+                                                },
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/37205e36a32c40dba9df269b95162860/raw/7430696_undefined_1730028007856.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/d17274b56c50499c91fe32db0e18baad/raw/7430696_undefined_1730028020826.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Front Left Door",
+                                                    "statement": "Front Left Door has minor dent"
+                                                },
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/a79cb3c5c58a4751833ffbabf03e9be1/raw/7430696_undefined_1730027985136.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Left Quarter Panel",
+                                                    "statement": "Left Quarter Panel has minor dent"
+                                                }
+                                            ],
+                                            "name": "Minor Dent",
+                                            "statement": null,
+                                            "issue_info_tag": "",
+                                            "priority": "minor",
+                                            "outcome": "Imperfection"
+                                        },
+                                        {
+                                            "issue_id": 3455,
+                                            "terminating_bucket": [
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/9179b872dd4c4832a7fbf19a35a184b2/raw/7430696_undefined_1730027824403.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eb2c00ad5ab84bf4aa3968869d93c0af/raw/7430696_undefined_1730027828041.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/e04a4db5b0c44e9dbadb9892b1d672d9/raw/7430696_undefined_1730027835439.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Bonnet",
+                                                    "statement": "Bonnet has minor scratches"
+                                                },
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/acae123fa057480381f2505ad56f4016/raw/7430696_undefined_1730027851644.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eeecec8b2d29443fbc924c6dd176506e/raw/7430696_undefined_1730027857809.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Front Bumper",
+                                                    "statement": "Front Bumper has minor scratches"
+                                                },
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/87e070fefb3745808f831564a62fe846/raw/7430696_undefined_1730027956335.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/ef00dba7799746058dd7db1417daf290/raw/7430696_undefined_1730027963815.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Rear Bumper",
+                                                    "statement": "Rear Bumper has minor scratches"
+                                                },
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/8f26603bdb704deba82249b0d21c96f6/raw/7430696_undefined_1730028067109.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/63bb272c5b234a109d81aab697911792/raw/7430696_undefined_1730028074217.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Front Left Door",
+                                                    "statement": "Front Left Door has minor scratches"
+                                                },
+                                                {
+                                                    "related_media": [
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/c6fcc0708ba540089ff071e7645f2f87/raw/7430696_undefined_1730027917345.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/f0ec784d75f74c63bf73ee12100e08df/raw/7430696_undefined_1730027931257.jpg"
+                                                        },
+                                                        {
+                                                            "media_type": "IMAGE",
+                                                            "media_url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/811cab49ebb546f69372774a425d5d20/raw/7430696_undefined_1730027936908.jpg"
+                                                        }
+                                                    ],
+                                                    "name": "Right Quarter Panel",
+                                                    "statement": "Right Quarter Panel has minor scratches"
+                                                }
+                                            ],
+                                            "name": "Minor Scratches",
+                                            "statement": null,
+                                            "issue_info_tag": "",
+                                            "priority": "minor",
+                                            "outcome": "Imperfection"
+                                        },
+                                        {
+                                            "issue_id": 10,
+                                            "terminating_bucket": [
+                                                {
+                                                    "related_media": [],
+                                                    "name": "Front Bumper",
+                                                    "statement": "Front Bumper is repaired & repainted"
+                                                },
+                                                {
+                                                    "related_media": [],
+                                                    "name": "Rear Bumper",
+                                                    "statement": "Rear Bumper is repaired & repainted"
+                                                },
+                                                {
+                                                    "related_media": [],
+                                                    "name": "Front Right Door",
+                                                    "statement": "Front Right Door is repaired & repainted"
+                                                },
+                                                {
+                                                    "related_media": [],
+                                                    "name": "Right Quarter Panel",
+                                                    "statement": "Right Quarter Panel is repaired & repainted"
+                                                }
+                                            ],
+                                            "name": "Repaired & Repainted",
+                                            "statement": null,
+                                            "issue_info_tag": "",
+                                            "outcome": "Component State"
+                                        }
+                                    ],
+                                    "bucket_summary": [
+                                        "5 Components have minor scratches",
+                                        "3 Components have minor dent",
+                                        "4 Components are repaired & repainted"
+                                    ],
+                                    "name": "Body Panels",
+                                    "image_count": {
+                                        "imperfection_image_count": 16,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 1,
+                                    "tested_ok": [
+                                        "No corrosion in the panels."
+                                    ]
+                                },
+                                {
+                                    "components": [
+                                        {
+                                            "issue_id": 1476,
+                                            "terminating_bucket": [
+                                                {
+                                                    "related_media": [],
+                                                    "name": "Left SVM Cover",
+                                                    "statement": "Left SVM Cover has minor scratches"
+                                                }
+                                            ],
+                                            "name": "Minor Scratches",
+                                            "statement": null,
+                                            "issue_info_tag": "",
+                                            "priority": "minor",
+                                            "outcome": "Imperfection"
+                                        }
+                                    ],
+                                    "bucket_summary": [
+                                        "Left SVM Cover has minor scratches"
+                                    ],
+                                    "name": "Glasses & Mirrors",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 2,
+                                    "tested_ok": [
+                                        "No chipping or cracks."
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Standard Fitments & Features",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 3,
+                                    "tested_ok": [
+                                        "All electric/electronic components are functioning properly."
+                                    ]
+                                }
+                            ],
+                            "name": "Exterior",
+                            "statement": "Aesthetic and functional checks. Includes body, glasses, headlights and electrical components.",
+                            "position": 5,
+                            "display_name": "exterior",
+                            "perks": null,
+                            "tyre_life": [],
+                            "status": [
+                                {
+                                    "no_of_parts": 3,
+                                    "name": "minor_dent",
+                                    "priority": "minor",
+                                    "type": "imperfection"
+                                },
+                                {
+                                    "no_of_parts": 6,
+                                    "name": "minor_scratches",
+                                    "priority": "minor",
+                                    "type": "imperfection"
+                                }
+                            ]
+                        },
+                        "interior": {
+                            "summary": {
+                                "total_fixed": 0,
+                                "total_imperfection": 0
+                            },
+                            "issue_state": [],
+                            "data": [
+                                {
+                                    "name": "Air Conditioning System",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "Cooling/Heating functions are working effectively.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "Compressor is working properly.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "No leaks/damages were found in the system.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Standard Fitments & Features",
+                                    "section_data": [
+                                        {
+                                            "related_media": [],
+                                            "statement": "All speakers and controls function properly. ",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "All interior lights are working properly.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        },
+                                        {
+                                            "related_media": [],
+                                            "statement": "Central locking is functioning properly.",
+                                            "more_info": null,
+                                            "type": "tested_ok",
+                                            "priority": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "buckets": [
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Air Conditioning System",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 1,
+                                    "tested_ok": [
+                                        "Cooling/Heating functions are working effectively.",
+                                        "Compressor is working properly.",
+                                        "No leaks/damages were found in the system."
+                                    ]
+                                },
+                                {
+                                    "components": [],
+                                    "bucket_summary": [],
+                                    "name": "Standard Fitments & Features",
+                                    "image_count": {
+                                        "imperfection_image_count": 0,
+                                        "fixed_image_count": 0
+                                    },
+                                    "position": 2,
+                                    "tested_ok": [
+                                        "All speakers and controls function properly. ",
+                                        "All interior lights are working properly.",
+                                        "Central locking is functioning properly."
+                                    ]
+                                }
+                            ],
+                            "name": "Interior",
+                            "statement": "Air conditioning, standard features like lights, central locking, speakers, and controls.",
+                            "position": 6,
+                            "display_name": "interior",
+                            "perks": null,
+                            "tyre_life": [],
+                            "status": []
+                        }
+                    },
+                    "fixes_done": {
+                        "data": [
+                            {
+                                "bucket_list": [
+                                    "Front Bumper",
+                                    "Rear Bumper",
+                                    "Front Right Door",
+                                    "Right Quarter Panel"
+                                ],
+                                "name": "Repaired & Repainted",
+                                "statement": "Flawless makeover for a mint condition look"
+                            }
+                        ],
+                        "name": "fixes_done",
+                        "statement": ""
+                    },
+                    "customised_accessories": {
+                        "data": [],
+                        "name": "customised_accessories",
+                        "statement": "This car comes with additional customised features beyond original specifications."
+                    },
+                    "tyre_life_remaining": {
+                        "summary": {
+                            "total_fixed": 0,
+                            "total_imperfection": 0
+                        },
+                        "issue_state": [],
+                        "data": [
+                            {
+                                "name": "Tyres",
+                                "section_data": [
+                                    {
+                                        "related_media": [],
+                                        "statement": "No bulge or uneven wear.",
+                                        "more_info": null,
+                                        "type": "tested_ok",
+                                        "priority": null
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "Wheels",
+                                "section_data": [
+                                    {
+                                        "related_media": [],
+                                        "statement": "No cracks. Size is ok.",
+                                        "more_info": null,
+                                        "type": "tested_ok",
+                                        "priority": null
+                                    }
+                                ]
+                            }
+                        ],
+                        "buckets": [
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Tyres",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 1,
+                                "tested_ok": [
+                                    "No bulge or uneven wear."
+                                ]
+                            },
+                            {
+                                "components": [],
+                                "bucket_summary": [],
+                                "name": "Wheels",
+                                "image_count": {
+                                    "imperfection_image_count": 0,
+                                    "fixed_image_count": 0
+                                },
+                                "position": 2,
+                                "tested_ok": [
+                                    "No cracks. Size is ok."
+                                ]
+                            }
+                        ],
+                        "name": "Tyre Life Remaining",
+                        "statement": "",
+                        "position": 7,
+                        "display_name": "tyre_life_remaining",
+                        "perks": null,
+                        "tyre_life": [
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/15a6398dd0ed4b54ab676e9c1700ae94/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Right Front Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/fc03208e2d51471184f26568c83698ed/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Left Front Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/1f8664a37a844ca8967522e249509d16/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Right Rear Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/b69606b163c74d87a3eac19804ec5a0f/raw/file.JPG",
+                                "km_driven": 47000,
+                                "tyre_percentage": 90,
+                                "tyre_name": "Left Rear Tyre"
+                            },
+                            {
+                                "image": "//mda.spinny.com/sp-file-system/public/2024-10-27/67cfa5e7363c42e3a53bc527f372b84e/raw/file.JPG",
+                                "km_driven": 50000,
+                                "tyre_percentage": 95,
+                                "tyre_name": "Spare Tyre"
+                            }
+                        ],
+                        "status": []
+                    }
+                }
+            }
+        },
+        "pdf_report": "//d308ljkq6e62o1.cloudfront.net/pdf/xySQBKDJTyeu7JGSGQTiew/file.pdf",
+        "listing_status": "published",
+        "soft_unpublish": false,
+        "consumer_procurement_category": "assured-plus",
+        "procurement_category": "assured",
+        "emi_details": null,
+        "is_user_loan_eligible": false,
+        "product_photos": {
+            "images": {
+                "exterior": [
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/41a8a8b2a63b414d81c687c80d30ede2/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:35+05:30"
+                        },
+                        "file_label": "LEFT FRONT CORNER VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/953c9ed5b8e24caea1816de9beb6f53d/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:35+05:30"
+                        },
+                        "file_label": "LEFT SIDE VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/e7fb987326e3465dbbf6782dccee4d2c/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:33+05:30"
+                        },
+                        "file_label": "LEFT REAR CORNER VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/8d7b4bc2fdcf4188a934178e9d8cd167/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:33+05:30"
+                        },
+                        "file_label": "BACK VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/6eee2a4ff0cf411eac08bc7560dc8e08/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:32+05:30"
+                        },
+                        "file_label": "RIGHT REAR CORNER VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/7bda23a875de4550b17b006ba26bc30e/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:32+05:30"
+                        },
+                        "file_label": "RIGHT SIDE VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/3bad01e406f9439684e5672e5c5bfdfd/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:31+05:30"
+                        },
+                        "file_label": "RIGHT FRONT CORNER VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/9ad12e88626f4b2ab24ea83e5fa302a0/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:30+05:30"
+                        },
+                        "file_label": "FRONT VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/a2d9912c99894eb2b8bfa30406647b4d/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:03+05:30"
+                        },
+                        "file_label": "FRONT WINDSHIELD VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/3b6c612714954ac29b71dda47d270afa/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:07+05:30"
+                        },
+                        "file_label": "BACK WINDSHIELD VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/4853cedc856f46a1942a9805845f51ef/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:47+05:30"
+                        },
+                        "file_label": "EXTERIOR ROOF VIEW"
+                    }
+                ],
+                "interior": [
+                    {
+                        "thumbnail": "//mda.spinny.com/sp-file-system/public/2024-10-27/af0aae5931d34af28f94b0b747d65d12/raw/file.JPG",
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".mp4",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/153ad3d12ab6474eb2acc0dc68012dd2/raw/file.mp4",
+                            "upload_date": "2024-10-27T17:52:16+05:30"
+                        },
+                        "file_label": "DASHBOARD VIDEO"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/af0aae5931d34af28f94b0b747d65d12/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:04+05:30"
+                        },
+                        "file_label": "DASHBOARD VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/9a8177b3551246e0964e0d7fed8b0ba4/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:04+05:30"
+                        },
+                        "file_label": "MUSIC SYSTEM & AC CONTROL VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/1608f8a1ba444ff192012d870482d139/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:05+05:30"
+                        },
+                        "file_label": "STEERING VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/3c327ee07b9641339a896707e6d25e51/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:05+05:30"
+                        },
+                        "file_label": "CLUSTERMETER VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/0b50cfea7849486b8ab59879a065ecb2/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:06+05:30"
+                        },
+                        "file_label": "GEAR  KNOB VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/956bdee3252c4fd2957cb31610899d84/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:37+05:30"
+                        },
+                        "file_label": "RIGHT SIDE FRONT DOOR CABIN VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/0cad4310ee91491c97aafc6d389acfb8/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:41+05:30"
+                        },
+                        "file_label": "RIGHT SIDE REAR DOOR CABIN VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/772bfcb48fc34d03b3af1477a036b3da/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:37+05:30"
+                        },
+                        "file_label": "RIGHT FRONT DOOR OPEN VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/9ea5ad9c1e114f72b7a8dcd48021a1a5/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:40+05:30"
+                        },
+                        "file_label": "RIGHT REAR DOOR OPEN VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/c0814a0f7e2749239349fb1d3d99bd28/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:54+05:30"
+                        },
+                        "file_label": "LEFT FRONT DOOR OPEN VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/b4232f51dcb24899b4a8ebae05131a17/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:51+05:30"
+                        },
+                        "file_label": "LEFT REAR DOOR OPEN VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/9cbe07f358474547b2acd4b8f846e567/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:07+05:30"
+                        },
+                        "file_label": "REAR SEAT CONDITION VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/dee8a45398064d44a481d4101c099ff2/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:48+05:30"
+                        },
+                        "file_label": "DICKY DOOR OPEN VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/7fc4d15083e04b478e803dda96fafe19/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:49+05:30"
+                        },
+                        "file_label": "DICKY INSIDE VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/b7b39bc072704693a6489d16491bf088/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:10+05:30"
+                        },
+                        "file_label": "PEDALS VIEW"
+                    }
+                ],
+                "engine": [
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/ee38b1a395df4dd0a49215cdfce686f2/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:58+05:30"
+                        },
+                        "file_label": "ENGINE & BONNET OPEN FRONT VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/ea65349f12d24a72965a32609694220a/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:59+05:30"
+                        },
+                        "file_label": "ENGINE LEFT SIDE VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/88b4f86548d846ebb8b07a9975b628db/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:01+05:30"
+                        },
+                        "file_label": "ENGINE RIGHT SIDE VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/438a0e4440cf424b97a0e73ce227c3a9/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:01+05:30"
+                        },
+                        "file_label": "ENGINE LEFT SIDE HINGE & APRON VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/8239bf597f7240f7b8a0454f7b4b7133/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:52:02+05:30"
+                        },
+                        "file_label": "ENGINE RIGHT SIDE HINGE & APRON VIEW"
+                    }
+                ],
+                "tyres": [
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/5e4b95fa39fb4affaf449e805f65886a/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:38+05:30"
+                        },
+                        "file_label": "RIGHT FRONT TYRE RIM VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/dab74789fe524116943932d1bb9bc2b4/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:42+05:30"
+                        },
+                        "file_label": "RIGHT REAR TYRE RIM VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/ca4ee9af20ec4225881659bc7f712da3/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:55+05:30"
+                        },
+                        "file_label": "LEFT FRONT TYRE RIM VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/67797df0e7ec4c7887921c3274febff6/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:52+05:30"
+                        },
+                        "file_label": "LEFT REAR TYRE RIM VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/15a6398dd0ed4b54ab676e9c1700ae94/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:40+05:30"
+                        },
+                        "file_label": "RIGHT FRONT TYRE TREAD VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/1f8664a37a844ca8967522e249509d16/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:43+05:30"
+                        },
+                        "file_label": "RIGHT REAR TYRE TREAD VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/fc03208e2d51471184f26568c83698ed/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:55+05:30"
+                        },
+                        "file_label": "LEFT FRONT TYRE TREAD VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/b69606b163c74d87a3eac19804ec5a0f/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:53+05:30"
+                        },
+                        "file_label": "LEFT REAR TYRE TREAD VIEW"
+                    },
+                    {
+                        "file": {
+                            "uploader_name": null,
+                            "file_type": ".JPG",
+                            "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/67cfa5e7363c42e3a53bc527f372b84e/raw/file.JPG",
+                            "upload_date": "2024-10-27T17:51:50+05:30"
+                        },
+                        "file_label": "SPARE TYRE VIEW"
+                    }
+                ],
+                "top_features": [
+                    {
+                        "file": {
+                            "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/43b8d2912a6c4b8ca0ee7b7aae9df404/raw/file.JPG"
+                        },
+                        "file_label": "Cruise control"
+                    },
+                    {
+                        "file": {
+                            "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/6a7ad5eaa84d49a59e657b41e1690991/raw/file.JPG"
+                        },
+                        "file_label": "Airbags"
+                    },
+                    {
+                        "file": {
+                            "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/b97530e5c85342a7850826624ef2bfbf/raw/file.JPG"
+                        },
+                        "file_label": "Integrated (in-dash) music system"
+                    }
+                ]
+            },
+            "extra": [
+                {
+                    "file": {
+                        "uploader_name": null,
+                        "file_type": ".JPG",
+                        "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/74bd0840142b435eb0cfe1cb57d62d88/raw/file.JPG",
+                        "upload_date": "2024-10-27T17:52:08+05:30"
+                    },
+                    "file_label": "CAR KEY VIEW"
+                },
+                {
+                    "file": {
+                        "uploader_name": null,
+                        "file_type": ".JPG",
+                        "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/a9287b106d2a40b4a556f90810b04470/raw/file.JPG",
+                        "upload_date": "2024-10-27T17:51:51+05:30"
+                    },
+                    "file_label": "REAR UNDERBODY VIEW (TAKEN FROM REAR)"
+                },
+                {
+                    "file": {
+                        "uploader_name": null,
+                        "file_type": ".JPG",
+                        "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/541fbd0c27524cc1baf4a7ace9ddbf29/raw/file.JPG",
+                        "upload_date": "2024-10-27T17:51:45+05:30"
+                    },
+                    "file_label": "REAR RIGHT UNDERBODY VIEW"
+                },
+                {
+                    "file": {
+                        "uploader_name": null,
+                        "file_type": ".JPG",
+                        "url": "//mda.spinny.com/sp-file-system/public/2024-10-27/2f14cc565f554e5f97c4ff9293f7c482/raw/file.JPG",
+                        "upload_date": "2024-10-27T17:51:57+05:30"
+                    },
+                    "file_label": "FRONT LEFT UNDERBODY VIEW"
+                }
+            ],
+            "dents": [
+                {
+                    "issue_id": 3452,
+                    "checkpoint_id": 4,
+                    "x": 0.498154982,
+                    "count": 1,
+                    "y": 0.070754717,
+                    "photo": {
+                        "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/eca4b98ebf3044a3a3a159ade1566d8f/raw/file.JPG"
+                    },
+                    "label": "Front Bumper",
+                    "type": "scratch",
+                    "priority": "minor"
+                },
+                {
+                    "issue_id": 57,
+                    "checkpoint_id": 50,
+                    "x": 0.498154982,
+                    "count": 1,
+                    "y": 0.294811321,
+                    "photo": {
+                        "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/3e9b0b8ccfe6458b8e68c164aa23fedd/raw/file.JPG"
+                    },
+                    "label": "Bonnet",
+                    "type": "dent",
+                    "priority": "minor"
+                },
+                {
+                    "issue_id": 801,
+                    "checkpoint_id": 796,
+                    "x": 0.498154982,
+                    "count": 1,
+                    "y": 0.936320755,
+                    "photo": {
+                        "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/7e2eeed8bc35432aaf987a9f10ef0e53/raw/file.JPG"
+                    },
+                    "label": "Rear Bumper",
+                    "type": "scratch",
+                    "priority": "minor"
+                },
+                {
+                    "issue_id": 3488,
+                    "checkpoint_id": 1441,
+                    "x": 0.151291513,
+                    "count": 1,
+                    "y": 0.448113208,
+                    "photo": {
+                        "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/fde3782c96714bddb855a8a6a4181c7c/raw/file.JPG"
+                    },
+                    "label": "Front Left Door",
+                    "type": "scratch",
+                    "priority": "minor"
+                },
+                {
+                    "issue_id": 4358,
+                    "checkpoint_id": 7178,
+                    "x": 0.819188192,
+                    "count": 1,
+                    "y": 0.70754717,
+                    "photo": {
+                        "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/fd8d1e2b7c674e34b62e5e5a0a5520ed/raw/file.JPG"
+                    },
+                    "label": "Right Quarter Panel",
+                    "type": "scratch",
+                    "priority": "minor"
+                },
+                {
+                    "issue_id": 4217,
+                    "checkpoint_id": 7179,
+                    "x": 0.180811808,
+                    "count": 1,
+                    "y": 0.70754717,
+                    "photo": {
+                        "url": "https://mda.spinny.com/sp-file-system/public/2024-10-27/71c3b54471664fc3886a2f26030ac963/raw/file.JPG"
+                    },
+                    "label": "Left Quarter Panel",
+                    "type": "dent",
+                    "priority": "minor"
+                }
+            ],
+            "without_bg_image": {
+                "file": {
+                    "moburl": "//mda.spinny.com/sp-file-system/public/2024-10-27/9d909ed7e91c4eebb551a53af9b260f5/raw/file.JPG",
+                    "thumburl": "//mda.spinny.com/sp-file-system/public/2024-10-27/9d909ed7e91c4eebb551a53af9b260f5/raw/file.JPG",
+                    "taburl": "//mda.spinny.com/sp-file-system/public/2024-10-27/9d909ed7e91c4eebb551a53af9b260f5/raw/file.JPG",
+                    "absurl": "//mda.spinny.com/sp-file-system/public/2024-10-27/9d909ed7e91c4eebb551a53af9b260f5/raw/file.JPG"
+                },
+                "file_label": "Thumbnail Without Background"
+            },
+            "thumbnails": []
+        },
+        "fuel_type": "diesel",
+        "transmission": "manual",
+        "last_service_date": null,
+        "next_service_date": null,
+        "oem_km_interval": null,
+        "next_service_date_description": "No immediate servicing required",
+        "next_service_date_sub_description": "Inquire at test drive for more details",
+        "permanent_url": "/buy-used-cars/gurgaon/mahindra/thar/lx-4-str-hard-top-diesel-mt-4wd-sector-29-2021/16191379/",
+        "finance": {
+            "best": {
+                "details": {
+                    "loan_amount": {
+                        "min": 0,
+                        "max": 1060800,
+                        "best": 795600
+                    },
+                    "roi": 13,
+                    "old_roi": null,
+                    "loan_age": {
+                        "min": 1,
+                        "max": 5.5,
+                        "best": 3
+                    },
+                    "emi": {
+                        "best": "24,136"
+                    },
+                    "old_emi": {
+                        "best": null
+                    },
+                    "max_ltv": 80,
+                    "offer_applicable": false,
+                    "offer_id": null,
+                    "savings": 0,
+                    "financeable": 1
+                }
+            }
+        },
+        "insurance_type": "Third Party",
+        "insurance_validity_month": "Nov",
+        "insurance_validity_year": 2025,
+        "inspection_report_v3": null,
+        "car_geo_data": null,
+        "is_new_inspection_report": true
     },
-    "ctaLabel": "Check eligibility",
-    "interestRate": 10.99,
-    "minPrincipal": 50000,
-    "sliders": {
-      "loanAmount": {
-        "label": "Loan Amount",
-        "min": 100000,
-        "max": 1227053,
-        "step": 25000,
-        "defaultValue": 981642
-      },
-      "downPayment": {
-        "label": "Down Payment",
-        "min": 0,
-        "max": 1127053,
-        "step": 25000,
-        "defaultValue": 245411
-      },
-      "duration": {
-        "label": "Duration of Loan",
-        "min": 12,
-        "max": 84,
-        "step": 6,
-        "defaultValue": 66
-      }
-    },
-    "disclaimers": [
-      "Processing fee and other loan charges are not included.",
-      "Applicable rate of interest can vary subject to credit profile. Loan approval is at the sole discretion of the finance partner."
-    ]
-  },
-  "similarCars": [
-    {
-      "id": "mahindra-thar-2022-red",
-      "title": "2022 Mahindra Thar LX Hard Top Diesel AT 4WD",
-      "price": "₹13.17 Lakh",
-      "emi": "₹23,177/m*",
-      "tags": ["38K km", "Diesel", "Automatic"],
-      "location": "HUB · Trillium Avenue, Gurgaon",
-      "image": "/images/car1-5.png"
-    },
-    {
-      "id": "mahindra-thar-2022-grey",
-      "title": "2022 Mahindra Thar LX Hard Top Diesel AT 4WD",
-      "price": "₹11.89 Lakh",
-      "emi": "₹20,452/m*",
-      "tags": ["74K km", "Diesel", "Automatic"],
-      "location": "HUB · Sohna Road, Gurgaon",
-      "image": "/images/car1-6.png"
-    },
-    {
-      "id": "mahindra-thar-2021-maroon",
-      "title": "2021 Mahindra Thar LX Hard Top Petrol AT 4WD",
-      "price": "₹12.15 Lakh",
-      "emi": "₹20,895/m*",
-      "tags": ["23K km", "Petrol", "Automatic"],
-      "location": "HUB · Sohna Road, Gurgaon",
-      "image": "/images/car1-7.png"
-    },
-    {
-      "id": "mahindra-thar-2024-black",
-      "title": "2024 Mahindra Thar LX Hard Top Petrol MT 4WD",
-      "price": "₹14.90 Lakh",
-      "emi": "₹25,102/m*",
-      "tags": ["14K km", "Petrol", "Manual"],
-      "location": "HUB · Sector-18, Noida",
-      "image": "/images/car1-8.png"
-    }
-  ]
+    "is_success": true,
+    "status_code": 200
 }
-
