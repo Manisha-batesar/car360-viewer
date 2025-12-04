@@ -76,6 +76,11 @@ type ApiCarData = {
 };
 
 // Types for processed UI data
+type FrameLayer = {
+  frames: string[];
+  label: string;
+};
+
 type CarData = {
   hero: {
     title: string;
@@ -87,7 +92,7 @@ type CarData = {
   };
   gallery: { src: string; alt: string }[];
   viewer360: {
-    frames: string[];
+    layers: FrameLayer[];
     ctaLabel: string;
     helperText: string;
   };
@@ -115,10 +120,70 @@ function transformApiData(apiData: ApiCarData): CarData {
       alt: photo.file_label,
     }));
 
-  // Build 360 frames from exterior images (for rotation effect)
-  const frames = product_photos.images.exterior
+  // Define the proper 360° rotation order for exterior images
+  // These labels represent a clockwise rotation around the car
+  const exteriorRotationOrder = [
+    "FRONT VIEW",
+    "RIGHT FRONT CORNER VIEW",
+    "RIGHT SIDE VIEW",
+    "RIGHT REAR CORNER VIEW",
+    "BACK VIEW",
+    "LEFT REAR CORNER VIEW",
+    "LEFT SIDE VIEW",
+    "LEFT FRONT CORNER VIEW",
+  ];
+
+  // Build exterior 360 frames in proper rotation order
+  const exteriorImages = product_photos.images.exterior
+    .filter((photo) => photo.file.file_type === ".JPG");
+  
+  // Sort exterior images according to 360° rotation order
+  const sortedExteriorFrames = exteriorRotationOrder
+    .map(label => exteriorImages.find(img => img.file_label === label))
+    .filter((img): img is ProductPhoto => img !== undefined)
+    .map(photo => ensureProtocol(photo.file.url));
+
+  // If we don't have all rotation images, fall back to all exterior images
+  const exteriorFrames = sortedExteriorFrames.length >= 4 
+    ? sortedExteriorFrames 
+    : exteriorImages.map(photo => ensureProtocol(photo.file.url));
+
+  // Build open parts layer from interior images (doors open, boot, engine)
+  const openPartsLabels = [
+    "RIGHT FRONT DOOR OPEN VIEW",
+    "RIGHT REAR DOOR OPEN VIEW",
+    "LEFT FRONT DOOR OPEN VIEW",
+    "LEFT REAR DOOR OPEN VIEW",
+    "DICKY DOOR OPEN VIEW",
+    "DICKY INSIDE VIEW",
+  ];
+
+  const openPartsFrames = product_photos.images.interior
+    .filter((photo) => 
+      photo.file.file_type === ".JPG" && 
+      openPartsLabels.some(label => photo.file_label.includes(label.replace(" VIEW", "")))
+    )
+    .map((photo) => ensureProtocol(photo.file.url));
+
+  // Build engine layer
+  const engineFrames = product_photos.images.engine
     .filter((photo) => photo.file.file_type === ".JPG")
     .map((photo) => ensureProtocol(photo.file.url));
+
+  // Create layers for 360 viewer
+  const layers: FrameLayer[] = [
+    { frames: exteriorFrames, label: "Exterior 360°" },
+  ];
+
+  // Add open parts layer if we have images
+  if (openPartsFrames.length > 0) {
+    layers.push({ frames: openPartsFrames, label: "Open Parts" });
+  }
+
+  // Add engine layer if we have images  
+  if (engineFrames.length > 0) {
+    layers.push({ frames: engineFrames, label: "Engine Bay" });
+  }
 
   // Build overview from car data
   const overview = [
@@ -184,7 +249,7 @@ function transformApiData(apiData: ApiCarData): CarData {
     },
     gallery,
     viewer360: {
-      frames,
+      layers,
       ctaLabel: "View 360°",
       helperText: "Drag to rotate",
     },
@@ -392,7 +457,7 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-6xl min-h-screen space-y-6 sm:space-y-8 lg:space-y-10 px-4 pb-20 pt-4 sm:pt-6">
       {/* Hero grid layout - stacks on mobile, side-by-side on desktop */}
-      <div className="grid gap-4 sm:gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] items-start">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] items-center">
         <HeroSection
           title={hero.title}
           subtitle={hero.subtitle}
@@ -409,7 +474,7 @@ export default function Home() {
 
       {/* 360 Viewer Modal */}
       <Viewer360
-        frames={viewer360.frames}
+        layers={viewer360.layers}
         helperText={viewer360.helperText}
         isOpen={isViewerOpen}
         onClose={() => setViewerOpen(false)}

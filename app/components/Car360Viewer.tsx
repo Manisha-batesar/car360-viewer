@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -13,8 +13,13 @@ import { Button } from "@/components/ui/button";
 import { X, Minus, Plus, Maximize2, RotateCcw } from "lucide-react";
 
 // Types following Interface Segregation
-type Viewer360Props = {
+type FrameLayer = {
   frames: string[];
+  label: string;
+};
+
+type Viewer360Props = {
+  layers: FrameLayer[];
   helperText: string;
   isOpen: boolean;
   onClose: () => void;
@@ -22,7 +27,7 @@ type Viewer360Props = {
 };
 
 // Spin and explore overlay - shown until first interaction
-function SpinOverlay({ visible }: { visible: boolean }) {
+function SpinOverlay({ visible, layerLabel }: { visible: boolean; layerLabel?: string }) {
   if (!visible) return null;
   
   return (
@@ -30,12 +35,56 @@ function SpinOverlay({ visible }: { visible: boolean }) {
       <div className="flex flex-col items-center gap-3 text-purple-900">
         {/* 360 rotate icon */}
         <div className="relative">
-          <RotateCcw className="w-10 h-10 stroke-[1.5]" />
+          <RotateCcw className="w-10 h-10 stroke-[1.5] animate-spin-slow" />
         </div>
         <div className="text-center">
           <p className="text-xl font-semibold tracking-tight">Spin and explore</p>
-          <p className="text-base text-purple-700/80">Click and drag to rotate the car</p>
+          <p className="text-base text-purple-700/80">
+            {layerLabel ? `Viewing: ${layerLabel}` : "Click and drag to rotate the car"}
+          </p>
         </div>
+      </div>
+    </div>
+  );
+}
+
+// Layer indicator component
+function LayerIndicator({ 
+  layers, 
+  currentLayer, 
+  onLayerChange,
+  progress 
+}: { 
+  layers: FrameLayer[]; 
+  currentLayer: number;
+  onLayerChange: (layer: number) => void;
+  progress: number; // 0-1 progress through current layer
+}) {
+  if (layers.length <= 1) return null;
+  
+  return (
+    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2">
+      <div className="flex items-center gap-2 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+        {layers.map((layer, index) => (
+          <button
+            key={index}
+            onClick={() => onLayerChange(index)}
+            className={`flex items-center gap-2 px-3 py-1 rounded-full transition-all duration-300 ${
+              currentLayer === index 
+                ? 'bg-purple-600 text-white' 
+                : 'text-gray-600 hover:bg-gray-100'
+            }`}
+          >
+            <span className="text-sm font-medium">{layer.label}</span>
+          </button>
+        ))}
+      </div>
+      {/* Progress bar for current layer */}
+      <div className="w-48 h-1 bg-gray-200 rounded-full overflow-hidden">
+        <div 
+          className="h-full bg-purple-600 transition-all duration-75"
+          style={{ width: `${progress * 100}%` }}
+        />
       </div>
     </div>
   );
@@ -90,69 +139,205 @@ function ZoomControls({
   );
 }
 
-// Custom hook for drag rotation with first interaction tracking
-function useDragRotation(framesCount: number) {
+// Custom hook for smooth 360 rotation - loops within current layer only
+function useSmooth360Rotation(layers: FrameLayer[]) {
+  const [currentLayer, setCurrentLayer] = useState(0);
+  const [position, setPosition] = useState(0); // Continuous position within current layer
   const [frameIndex, setFrameIndex] = useState(0);
   const [hasInteracted, setHasInteracted] = useState(false);
-  const dragState = useRef<{ lastX: number; buffer: number } | null>(null);
+  const [velocity, setVelocity] = useState(0);
+  
+  const dragState = useRef<{ 
+    lastX: number; 
+    lastTime: number;
+    velocityBuffer: number[];
+  } | null>(null);
   const isDragging = useRef(false);
+  const animationRef = useRef<number | null>(null);
 
-  const handlePointerDown = (event: React.PointerEvent) => {
+  const currentLayerFrames = layers[currentLayer]?.frames.length || 1;
+
+  // Update frame index based on position (loop within current layer)
+  useEffect(() => {
+    let pos = position;
+    
+    // Wrap position within current layer frames (continuous loop)
+    while (pos < 0) pos += currentLayerFrames;
+    pos = pos % currentLayerFrames;
+    
+    setFrameIndex(Math.floor(pos));
+  }, [position, currentLayerFrames]);
+
+  // Momentum animation - loops within current layer
+  useEffect(() => {
+    if (isDragging.current || Math.abs(velocity) < 0.1) {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
+      }
+      return;
+    }
+
+    const animate = () => {
+      setPosition(prev => {
+        let newPos = prev + velocity;
+        // Keep looping within current layer
+        while (newPos < 0) newPos += currentLayerFrames;
+        return newPos % currentLayerFrames;
+      });
+      setVelocity(prev => prev * 0.95); // Friction
+
+      if (Math.abs(velocity) > 0.1) {
+        animationRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    animationRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, [velocity, currentLayerFrames]);
+
+  const handlePointerDown = useCallback((event: React.PointerEvent) => {
     isDragging.current = true;
-    dragState.current = { lastX: event.clientX, buffer: 0 };
+    setVelocity(0);
+    dragState.current = { 
+      lastX: event.clientX, 
+      lastTime: performance.now(),
+      velocityBuffer: []
+    };
     (event.target as HTMLElement).setPointerCapture(event.pointerId);
-  };
+  }, []);
 
-  const handlePointerMove = (event: React.PointerEvent) => {
+  const handlePointerMove = useCallback((event: React.PointerEvent) => {
     if (!isDragging.current || !dragState.current) return;
 
-    const sensitivity = 8;
+    const now = performance.now();
     const state = dragState.current;
-    const delta = event.clientX - state.lastX;
-    state.lastX = event.clientX;
-    state.buffer += delta;
+    const deltaX = event.clientX - state.lastX;
+    const deltaTime = now - state.lastTime;
 
-    while (Math.abs(state.buffer) >= sensitivity) {
-      if (!hasInteracted) setHasInteracted(true);
-      const direction = state.buffer > 0 ? 1 : -1;
-      setFrameIndex((current) => {
-        return (current + direction + framesCount) % framesCount;
-      });
-      state.buffer -= direction * sensitivity;
+    // Sensitivity - adjust for smooth rotation
+    const sensitivity = Math.max(4, Math.min(12, window.innerWidth / 150));
+    const frameMovement = deltaX / sensitivity;
+
+    if (!hasInteracted && Math.abs(deltaX) > 2) {
+      setHasInteracted(true);
     }
-  };
 
-  const handlePointerUp = (event: React.PointerEvent) => {
+    // Update position within current layer (will loop automatically)
+    setPosition(prev => {
+      let newPos = prev + frameMovement;
+      while (newPos < 0) newPos += currentLayerFrames;
+      return newPos % currentLayerFrames;
+    });
+
+    // Track velocity for momentum
+    if (deltaTime > 0) {
+      const instantVelocity = frameMovement / (deltaTime / 16.67); // Normalize to ~60fps
+      state.velocityBuffer.push(instantVelocity);
+      if (state.velocityBuffer.length > 5) {
+        state.velocityBuffer.shift();
+      }
+    }
+
+    state.lastX = event.clientX;
+    state.lastTime = now;
+  }, [hasInteracted, currentLayerFrames]);
+
+  const handlePointerUp = useCallback((event: React.PointerEvent) => {
+    if (!dragState.current) return;
+    
+    // Calculate final velocity from buffer
+    const buffer = dragState.current.velocityBuffer;
+    if (buffer.length > 0) {
+      const avgVelocity = buffer.reduce((a, b) => a + b, 0) / buffer.length;
+      setVelocity(avgVelocity * 0.5); // Apply momentum with damping
+    }
+
     isDragging.current = false;
     dragState.current = null;
     (event.target as HTMLElement).releasePointerCapture(event.pointerId);
-  };
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    if (isDragging.current && dragState.current) {
+      const buffer = dragState.current.velocityBuffer;
+      if (buffer.length > 0) {
+        const avgVelocity = buffer.reduce((a, b) => a + b, 0) / buffer.length;
+        setVelocity(avgVelocity * 0.3);
+      }
+    }
+    isDragging.current = false;
+    dragState.current = null;
+  }, []);
+
+  // Switch to a specific layer (only via button click)
+  const switchToLayer = useCallback((layerIndex: number) => {
+    setCurrentLayer(layerIndex);
+    setPosition(0); // Start from first frame of new layer
+    setFrameIndex(0);
+    setVelocity(0);
+  }, []);
+
+  // Calculate progress within current layer (0 to 1)
+  const layerProgress = currentLayerFrames > 0 ? frameIndex / currentLayerFrames : 0;
 
   return {
     frameIndex,
+    currentLayer,
+    layerProgress,
     hasInteracted,
+    switchToLayer,
     handlers: {
       onPointerDown: handlePointerDown,
       onPointerMove: handlePointerMove,
       onPointerUp: handlePointerUp,
-      onPointerLeave: () => {
-        isDragging.current = false;
-        dragState.current = null;
-      },
+      onPointerLeave: handlePointerLeave,
     },
   };
 }
 
 // Main 360 Viewer component using shadcn Dialog - Full Screen like Spinny
 export function Viewer360({
-  frames,
+  layers,
   isOpen,
   onClose,
   carName = "Car",
 }: Viewer360Props) {
-  const { frameIndex, hasInteracted, handlers } = useDragRotation(frames.length);
+  const { 
+    frameIndex, 
+    currentLayer, 
+    layerProgress,
+    hasInteracted, 
+    switchToLayer,
+    handlers 
+  } = useSmooth360Rotation(layers);
   const [zoom, setZoom] = useState(1);
-  const frame = frames[frameIndex];
+  const [preloadedImages, setPreloadedImages] = useState<Set<string>>(new Set());
+
+  // Current frame to display
+  const currentFrames = layers[currentLayer]?.frames || [];
+  const frame = currentFrames[frameIndex] || currentFrames[0] || '';
+
+  // Preload all images for smooth experience
+  useEffect(() => {
+    if (!isOpen) return;
+    
+    const allFrames = layers.flatMap(layer => layer.frames);
+    allFrames.forEach(src => {
+      if (!preloadedImages.has(src)) {
+        const img = document.createElement('img');
+        img.src = src;
+        img.onload = () => {
+          setPreloadedImages(prev => new Set([...prev, src]));
+        };
+      }
+    });
+  }, [isOpen, layers, preloadedImages]);
 
   const handleZoomIn = () => setZoom((z) => Math.min(z + 0.5, 3));
   const handleZoomOut = () => setZoom((z) => Math.max(z - 0.5, 1));
@@ -183,28 +368,59 @@ export function Viewer360({
           <X className="w-5 h-5 text-gray-700" />
         </Button>
 
+        {/* Layer indicator - top center */}
+        <LayerIndicator 
+          layers={layers} 
+          currentLayer={currentLayer} 
+          onLayerChange={switchToLayer}
+          progress={layerProgress}
+        />
+
         {/* Full screen car viewer */}
         <div
           className="relative w-full h-full cursor-grab active:cursor-grabbing select-none touch-none overflow-hidden"
           {...handlers}
         >
           {/* Spin and explore overlay - visible until first drag */}
-          <SpinOverlay visible={!hasInteracted} />
+          <SpinOverlay 
+            visible={!hasInteracted} 
+            layerLabel={layers[currentLayer]?.label}
+          />
 
-          {/* Car image - centered and full */}
+          {/* Car image - centered and full with smooth transitions */}
           <div
-            className="absolute inset-0 flex items-center justify-center transition-transform duration-200"
+            className="absolute inset-0 flex items-center justify-center transition-transform duration-100 ease-out"
             style={{ transform: `scale(${zoom})` }}
           >
-            <Image
-              src={frame}
-              alt={`360° view of ${carName} - frame ${frameIndex + 1}`}
-              fill
-              className="object-contain"
-              priority
-              sizes="100vw"
-              draggable={false}
-            />
+            {frame && (
+              <Image
+                src={frame}
+                alt={`360° view of ${carName} - ${layers[currentLayer]?.label} - frame ${frameIndex + 1}`}
+                fill
+                className="object-contain will-change-auto"
+                priority
+                sizes="100vw"
+                draggable={false}
+              />
+            )}
+          </div>
+
+          {/* Adjacent frames preloaded for instant switching */}
+          <div className="hidden">
+            {[-2, -1, 1, 2].map(offset => {
+              const idx = (frameIndex + offset + currentFrames.length) % currentFrames.length;
+              const preloadFrame = currentFrames[idx];
+              return preloadFrame ? (
+                <Image
+                  key={`preload-${offset}`}
+                  src={preloadFrame}
+                  alt=""
+                  width={1}
+                  height={1}
+                  priority
+                />
+              ) : null;
+            })}
           </div>
 
           {/* Subtle floor circle gradient */}
@@ -213,6 +429,13 @@ export function Viewer360({
 
         {/* Bottom controls bar */}
         <div className="absolute bottom-0 left-0 right-0 z-40">
+          {/* Layer info */}
+          <div className="flex justify-center mb-2">
+            <div className="bg-black/50 text-white px-3 py-1 rounded-full text-sm">
+              {layers[currentLayer]?.label} • Frame {frameIndex + 1}/{currentFrames.length}
+            </div>
+          </div>
+          
           {/* Zoom controls - bottom right */}
           <div className="flex justify-end px-4 pb-4 sm:px-6 sm:pb-6">
             <ZoomControls

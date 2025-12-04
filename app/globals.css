@@ -142,3 +142,17 @@ button {
     @apply bg-background text-foreground;
   }
 }
+
+/* Slow spin animation for 360 overlay */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
