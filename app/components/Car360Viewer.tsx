@@ -298,15 +298,58 @@ function useSmooth360Rotation(layers: FrameLayer[]) {
   };
 }
 
-// Loading overlay component
-function LoadingOverlay({ visible }: { visible: boolean }) {
+// Loading overlay component with progress
+function LoadingOverlay({ 
+  visible, 
+  progress, 
+  totalImages 
+}: { 
+  visible: boolean; 
+  progress: number;
+  totalImages: number;
+}) {
   if (!visible) return null;
   
+  const percentage = totalImages > 0 ? Math.round((progress / totalImages) * 100) : 0;
+  
   return (
-    <div className="absolute inset-0 z-40 flex items-center justify-center bg-gray-100/80 backdrop-blur-sm">
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
-        <p className="text-lg font-medium text-gray-700">Loading 360° view...</p>
+    <div className="absolute inset-0 z-40 flex items-center justify-center bg-gray-100">
+      <div className="flex flex-col items-center gap-6">
+        {/* Circular progress indicator */}
+        <div className="relative w-24 h-24">
+          <svg className="w-24 h-24 transform -rotate-90">
+            <circle
+              cx="48"
+              cy="48"
+              r="40"
+              stroke="#e5e7eb"
+              strokeWidth="8"
+              fill="none"
+            />
+            <circle
+              cx="48"
+              cy="48"
+              r="40"
+              stroke="#9333ea"
+              strokeWidth="8"
+              fill="none"
+              strokeLinecap="round"
+              strokeDasharray={251.2}
+              strokeDashoffset={251.2 - (251.2 * percentage) / 100}
+              className="transition-all duration-150 ease-out"
+            />
+          </svg>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-xl font-bold text-purple-600">{percentage}%</span>
+          </div>
+        </div>
+        
+        <div className="text-center">
+          <p className="text-lg font-medium text-gray-700">Loading 360° view</p>
+          <p className="text-sm text-gray-500 mt-1">
+            {progress} of {totalImages} images loaded
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -329,27 +372,89 @@ export function Viewer360({
     handlers 
   } = useSmooth360Rotation(layers);
   const [zoom, setZoom] = useState(1);
-  const [preloadedImages, setPreloadedImages] = useState<Set<string>>(new Set());
+  const [preloadedCount, setPreloadedCount] = useState(0);
+  const [allImagesLoaded, setAllImagesLoaded] = useState(false);
+  const preloadedRef = useRef<Set<string>>(new Set());
+
+  // Get all frames across all layers
+  const allFrames = useMemo(() => {
+    return layers.flatMap(layer => layer.frames);
+  }, [layers]);
+
+  const totalImages = allFrames.length;
 
   // Current frame to display
   const currentFrames = layers[currentLayer]?.frames || [];
   const frame = currentFrames[frameIndex] || currentFrames[0] || '';
 
-  // Preload all images for smooth experience
+  // Reset preload state when layers change
   useEffect(() => {
-    if (!isOpen) return;
+    if (layers.length > 0 && allFrames.length > 0) {
+      preloadedRef.current = new Set();
+      setPreloadedCount(0);
+      setAllImagesLoaded(false);
+    }
+  }, [layers, allFrames.length]);
+
+  // Preload ALL images before showing the viewer
+  useEffect(() => {
+    if (!isOpen || isLoading || allFrames.length === 0) return;
     
-    const allFrames = layers.flatMap(layer => layer.frames);
-    allFrames.forEach(src => {
-      if (!preloadedImages.has(src)) {
+    let loadedCount = 0;
+    const imagesToLoad = allFrames.filter(src => !preloadedRef.current.has(src));
+    
+    if (imagesToLoad.length === 0 && allFrames.length > 0) {
+      // All images already loaded
+      setAllImagesLoaded(true);
+      setPreloadedCount(allFrames.length);
+      return;
+    }
+
+    const loadImage = (src: string): Promise<void> => {
+      return new Promise((resolve) => {
+        if (preloadedRef.current.has(src)) {
+          resolve();
+          return;
+        }
+        
         const img = document.createElement('img');
-        img.src = src;
         img.onload = () => {
-          setPreloadedImages(prev => new Set([...prev, src]));
+          preloadedRef.current.add(src);
+          loadedCount++;
+          setPreloadedCount(loadedCount);
+          
+          if (loadedCount >= allFrames.length) {
+            setAllImagesLoaded(true);
+          }
+          resolve();
         };
+        img.onerror = () => {
+          // Count errors as loaded to prevent hanging
+          loadedCount++;
+          setPreloadedCount(loadedCount);
+          if (loadedCount >= allFrames.length) {
+            setAllImagesLoaded(true);
+          }
+          resolve();
+        };
+        img.src = src;
+      });
+    };
+
+    // Load images in parallel batches for faster loading
+    const loadInBatches = async () => {
+      const batchSize = 6; // Load 6 images at a time
+      for (let i = 0; i < allFrames.length; i += batchSize) {
+        const batch = allFrames.slice(i, i + batchSize);
+        await Promise.all(batch.map(loadImage));
       }
-    });
-  }, [isOpen, layers, preloadedImages]);
+    };
+
+    loadInBatches();
+  }, [isOpen, isLoading, allFrames]);
+
+  // Determine if we should show the loading overlay
+  const showLoading = isLoading || (layers.length > 0 && !allImagesLoaded);
 
   const handleZoomIn = () => setZoom((z) => Math.min(z + 0.5, 3));
   const handleZoomOut = () => setZoom((z) => Math.max(z - 0.5, 1));
@@ -370,8 +475,12 @@ export function Viewer360({
           </DialogDescription>
         </DialogHeader>
 
-        {/* Loading overlay */}
-        <LoadingOverlay visible={isLoading || layers.length === 0} />
+        {/* Loading overlay with progress */}
+        <LoadingOverlay 
+          visible={showLoading} 
+          progress={preloadedCount}
+          totalImages={totalImages}
+        />
 
         {/* Close button - top right */}
         <Button
@@ -384,7 +493,7 @@ export function Viewer360({
         </Button>
 
         {/* Layer indicator - top center (only show when loaded) */}
-        {!isLoading && layers.length > 0 && (
+        {!showLoading && layers.length > 0 && (
           <LayerIndicator 
             layers={layers} 
             currentLayer={currentLayer} 
@@ -399,7 +508,7 @@ export function Viewer360({
           {...handlers}
         >
           {/* Spin and explore overlay - visible until first drag (only when loaded) */}
-          {!isLoading && layers.length > 0 && (
+          {!showLoading && layers.length > 0 && (
             <SpinOverlay 
               visible={!hasInteracted} 
               layerLabel={layers[currentLayer]?.label}
@@ -411,7 +520,7 @@ export function Viewer360({
             className="absolute inset-0 flex items-center justify-center transition-transform duration-100 ease-out"
             style={{ transform: `scale(${zoom})` }}
           >
-            {frame && !isLoading && (
+            {frame && !showLoading && (
               <Image
                 src={frame}
                 alt={`360° view of ${carName} - ${layers[currentLayer]?.label} - frame ${frameIndex + 1}`}
@@ -420,6 +529,7 @@ export function Viewer360({
                 priority
                 sizes="100vw"
                 draggable={false}
+                unoptimized
               />
             )}
           </div>
