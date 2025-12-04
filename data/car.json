@@ -1,0 +1,141 @@
+{
+  "breadcrumbs": [
+    { "label": "Home", "href": "/" },
+    { "label": "Used Cars in Gurgaon", "href": "/used-cars/gurgaon" },
+    { "label": "Mahindra Cars", "href": "/used-cars/gurgaon/mahindra" },
+    {
+      "label": "2021 Mahindra Thar LX 4 STR Hard Top Diesel MT 4WD",
+      "href": "/used-cars/gurgaon/mahindra/thar-2021"
+    }
+  ],
+  "hero": {
+    "title": "2021 Mahindra Thar LX 4 STR Hard Top Diesel MT 4WD",
+    "subtitle": "13K km · Diesel · Manual",
+    "price": "₹13.26 Lakh + 1% TCS",
+    "soldOut": true,
+    "location": "Car Hub, Trillium Avenue, Gurgaon",
+    "badge": "Assured+ · 3 year warranty"
+  },
+  "gallery": [
+    { "alt": "Front three-quarter view", "src": "/images/car1-1.png" },
+    { "alt": "Side profile view", "src": "/images/car1-2.png" },
+    { "alt": "Rear three-quarter view", "src": "/images/car1-3.png" },
+    { "alt": "Interior dashboard", "src": "/images/car1-4.png" },
+    { "alt": "Wheel and tyre close-up", "src": "/images/car1-5.png" },
+    { "alt": "Headlamp detail", "src": "/images/car1-6.png" },
+    { "alt": "Tail lamp detail", "src": "/images/car1-7.png" },
+    { "alt": "Side step detail", "src": "/images/car1-8.png" }
+  ],
+  "viewer360": {
+    "frames": [
+      "/images/car1-1.png",
+      "/images/car1-2.png",
+      "/images/car1-3.png",
+      "/images/car1-4.png",
+      "/images/car1-5.png",
+      "/images/car1-6.png",
+      "/images/car1-7.png",
+      "/images/car1-8.png",
+      "/images/car1-9.png",
+      "/images/car1-10.png",
+      "/images/car1-11.png",
+      "/images/car1-12.png",
+      "/images/car1-13.png",
+      "/images/car1-14.png",
+      "/images/car1-15.png",
+      "/images/car1-16.png",
+      "/images/car1-17.png"
+    ],
+    "ctaLabel": "View 360°",
+    "helperText": "Swipe or drag to rotate the Mahindra Thar smoothly."
+  },
+  "overview": [
+    { "label": "Make Year", "value": "Aug 2021" },
+    { "label": "Registration Year", "value": "Dec 2021" },
+    { "label": "Fuel Type", "value": "Diesel (BSVI)" },
+    { "label": "Km Driven", "value": "13K km" },
+    { "label": "Transmission", "value": "Manual (Regular)" },
+    { "label": "No. of Owner", "value": "1st Owner" },
+    { "label": "Insurance Validity", "value": "Nov 2025" },
+    { "label": "Insurance Type", "value": "Third Party" },
+    { "label": "RTO", "value": "DL3C" },
+    { "label": "Car Location", "value": "Sector-29, Gurgaon" }
+  ],
+  "priceCalculator": {
+    "title": "EMI calculator",
+    "hero": {
+      "label": "EMI starting from",
+      "perText": "per month",
+      "note": "Special rate starting @ 10.99% for Assured+ cars"
+    },
+    "ctaLabel": "Check eligibility",
+    "interestRate": 10.99,
+    "minPrincipal": 50000,
+    "sliders": {
+      "loanAmount": {
+        "label": "Loan Amount",
+        "min": 100000,
+        "max": 1227053,
+        "step": 25000,
+        "defaultValue": 981642
+      },
+      "downPayment": {
+        "label": "Down Payment",
+        "min": 0,
+        "max": 1127053,
+        "step": 25000,
+        "defaultValue": 245411
+      },
+      "duration": {
+        "label": "Duration of Loan",
+        "min": 12,
+        "max": 84,
+        "step": 6,
+        "defaultValue": 66
+      }
+    },
+    "disclaimers": [
+      "Processing fee and other loan charges are not included.",
+      "Applicable rate of interest can vary subject to credit profile. Loan approval is at the sole discretion of the finance partner."
+    ]
+  },
+  "similarCars": [
+    {
+      "id": "mahindra-thar-2022-red",
+      "title": "2022 Mahindra Thar LX Hard Top Diesel AT 4WD",
+      "price": "₹13.17 Lakh",
+      "emi": "₹23,177/m*",
+      "tags": ["38K km", "Diesel", "Automatic"],
+      "location": "HUB · Trillium Avenue, Gurgaon",
+      "image": "/images/car1-5.png"
+    },
+    {
+      "id": "mahindra-thar-2022-grey",
+      "title": "2022 Mahindra Thar LX Hard Top Diesel AT 4WD",
+      "price": "₹11.89 Lakh",
+      "emi": "₹20,452/m*",
+      "tags": ["74K km", "Diesel", "Automatic"],
+      "location": "HUB · Sohna Road, Gurgaon",
+      "image": "/images/car1-6.png"
+    },
+    {
+      "id": "mahindra-thar-2021-maroon",
+      "title": "2021 Mahindra Thar LX Hard Top Petrol AT 4WD",
+      "price": "₹12.15 Lakh",
+      "emi": "₹20,895/m*",
+      "tags": ["23K km", "Petrol", "Automatic"],
+      "location": "HUB · Sohna Road, Gurgaon",
+      "image": "/images/car1-7.png"
+    },
+    {
+      "id": "mahindra-thar-2024-black",
+      "title": "2024 Mahindra Thar LX Hard Top Petrol MT 4WD",
+      "price": "₹14.90 Lakh",
+      "emi": "₹25,102/m*",
+      "tags": ["14K km", "Petrol", "Manual"],
+      "location": "HUB · Sector-18, Noida",
+      "image": "/images/car1-8.png"
+    }
+  ]
+}
+
