@@ -1,19 +1,60 @@
+import { Skeleton as ShadcnSkeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+
+// Composable skeleton variants following Open/Closed Principle
 type SkeletonProps = {
   lines?: number;
+  className?: string;
 };
 
-export function Skeleton({ lines = 3 }: SkeletonProps) {
-  // Simple pulse loader so the page does not jump while data fetch resolves.
+type SkeletonLineProps = {
+  width?: string;
+  className?: string;
+};
+
+// Single line skeleton - composable unit
+function SkeletonLine({ width = "100%", className }: SkeletonLineProps) {
   return (
-    <div className="animate-pulse space-y-3">
+    <ShadcnSkeleton
+      className={cn("h-4 rounded-full", className)}
+      style={{ width }}
+    />
+  );
+}
+
+// Card skeleton for loading states
+export function SkeletonCard({ className }: { className?: string }) {
+  return (
+    <div className={cn("space-y-4 rounded-xl border p-6", className)}>
+      <ShadcnSkeleton className="h-6 w-1/3" />
+      <ShadcnSkeleton className="h-4 w-2/3" />
+      <ShadcnSkeleton className="h-32 w-full" />
+    </div>
+  );
+}
+
+// Image skeleton for gallery loading
+export function SkeletonImage({ className }: { className?: string }) {
+  return (
+    <ShadcnSkeleton
+      className={cn("aspect-video w-full rounded-xl", className)}
+    />
+  );
+}
+
+// Multi-line skeleton - backward compatible
+export function Skeleton({ lines = 3, className }: SkeletonProps) {
+  return (
+    <div className={cn("space-y-3", className)}>
       {Array.from({ length: lines }).map((_, index) => (
-        <div
+        <SkeletonLine
           key={index}
-          className="h-4 w-full rounded-full bg-slate-200/70"
-          style={{ width: `${80 + (index % 3) * 5}%` }}
+          width={`${80 + (index % 3) * 5}%`}
         />
       ))}
     </div>
   );
 }
 
+// Export all skeleton components
+export { SkeletonLine };

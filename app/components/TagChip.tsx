@@ -1,15 +1,16 @@
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
 type InfoChipProps = {
   label: string;
+  className?: string;
 };
 
-export function InfoChip({ label }: InfoChipProps) {
-  // Small rounded chip for tags such as mileage/fuel in the similar cars list.
+// Simple wrapper using shadcn Badge - Single Responsibility
+export function InfoChip({ label, className }: InfoChipProps) {
   return (
-    <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm">
+    <Badge variant="outline" className={cn("text-xs font-medium", className)}>
       {label}
-    </span>
+    </Badge>
   );
 }
-
-
-

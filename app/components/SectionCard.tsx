@@ -1,26 +1,42 @@
 import { ReactNode } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
+// Following Open/Closed Principle - extensible via props
 type DataCardProps = {
   title: string;
   children: ReactNode;
   className?: string;
+  headerClassName?: string;
+  contentClassName?: string;
+  action?: ReactNode;
 };
 
-export function DataCard({ title, children, className }: DataCardProps) {
-  // Reusable card shell so every section inherits identical padding/shadows.
+export function DataCard({
+  title,
+  children,
+  className,
+  headerClassName,
+  contentClassName,
+  action,
+}: DataCardProps) {
   return (
-    <section
-      className={`rounded-3xl border border-white/60 bg-white/90 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur ${
-        className ?? ""
-      }`}
+    <Card
+      className={cn(
+        "border-border/50 bg-card/90 backdrop-blur",
+        className
+      )}
     >
-      <header className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      </header>
-      {children}
-    </section>
+      <CardHeader className={cn("flex-row items-center justify-between", headerClassName)}>
+        <CardTitle className="text-lg">{title}</CardTitle>
+        {action}
+      </CardHeader>
+      <CardContent className={contentClassName}>{children}</CardContent>
+    </Card>
   );
 }
-
-
-

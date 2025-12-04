@@ -2,103 +2,158 @@
 
 import Image from "next/image";
 import { useCallback, useState } from "react";
-import { PrimaryButton } from "./PrimaryButton";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
+// Types following Interface Segregation Principle
 export type CarouselImage = {
   src: string;
   alt: string;
 };
 
-type CarouselProps = {
+type CarImageCarouselProps = {
   images: CarouselImage[];
   onView360: () => void;
+  className?: string;
 };
 
-export function Carousel({ images, onView360 }: CarouselProps) {
-  // Remembers which hero image is currently highlighted.
+// Composable thumbnail component - Single Responsibility
+type ThumbnailProps = {
+  image: CarouselImage;
+  isActive: boolean;
+  onClick: () => void;
+};
+
+function Thumbnail({ image, isActive, onClick }: ThumbnailProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-all",
+        isActive
+          ? "border-primary ring-2 ring-primary/20"
+          : "border-transparent opacity-70 hover:opacity-100"
+      )}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="96px"
+        className="object-cover"
+      />
+    </button>
+  );
+}
+
+// Composable hero image component - Single Responsibility
+type HeroImageProps = {
+  image: CarouselImage;
+  onClick: () => void;
+};
+
+function HeroImage({ image, onClick }: HeroImageProps) {
+  return (
+    <div
+      className="relative h-[340px] cursor-pointer sm:h-[420px] lg:h-[520px]"
+      onClick={onClick}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        className="object-cover"
+        priority
+      />
+    </div>
+  );
+}
+
+// Main carousel component using composition
+export function CarImageCarousel({
+  images,
+  onView360,
+  className,
+}: CarImageCarouselProps) {
+  const [api, setApi] = useState<CarouselApi>();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Arrow navigation mimics common marketplace behaviour while looping images.
-  const goTo = useCallback(
-    (direction: "next" | "prev") => {
-      setActiveIndex((current) => {
-        if (direction === "next") {
-          return (current + 1) % images.length;
-        }
-        return (current - 1 + images.length) % images.length;
-      });
+  const scrollTo = useCallback(
+    (index: number) => {
+      api?.scrollTo(index);
+      setActiveIndex(index);
     },
-    [images.length]
+    [api]
+  );
+
+  // Sync state with carousel API
+  const handleSelect = useCallback(() => {
+    if (!api) return;
+    setActiveIndex(api.selectedScrollSnap());
+  }, [api]);
+
+  // Set up the API and event listener
+  const handleSetApi = useCallback(
+    (newApi: CarouselApi) => {
+      setApi(newApi);
+      if (newApi) {
+        newApi.on("select", handleSelect);
+      }
+    },
+    [handleSelect]
   );
 
   if (!images.length) return null;
 
-  const activeImage = images[activeIndex];
-
   return (
-    <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_rgba(15,23,42,0.15)]">
-        <button
-          type="button"
-          className="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-3 shadow-lg transition hover:bg-white"
-          onClick={() => goTo("prev")}
-          aria-label="Previous image"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-3 shadow-lg transition hover:bg-white"
-          onClick={() => goTo("next")}
-          aria-label="Next image"
-        >
-          ›
-        </button>
+    <div className={cn("space-y-4", className)}>
+      <Carousel
+        setApi={handleSetApi}
+        className="relative overflow-hidden rounded-2xl bg-card shadow-lg"
+        opts={{ loop: true }}
+      >
+        <CarouselContent>
+          {images.map((image) => (
+            <CarouselItem key={image.src}>
+              <HeroImage image={image} onClick={onView360} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
 
-        <div
-          className="relative h-[340px] cursor-pointer sm:h-[420px] lg:h-[520px]"
-          onClick={onView360}
-        >
-          <Image
-            src={activeImage.src}
-            alt={activeImage.alt}
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
-            <PrimaryButton className="px-6" onClick={onView360}>
-              View 360°
-            </PrimaryButton>
-          </div>
+        <CarouselPrevious className="left-4 bg-background/90 hover:bg-background" />
+        <CarouselNext className="right-4 bg-background/90 hover:bg-background" />
+
+        {/* View 360 CTA */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
+          <Button
+            onClick={onView360}
+            className="rounded-full bg-linear-to-r from-indigo-600 to-purple-600 px-6 shadow-lg"
+          >
+            View 360°
+          </Button>
         </div>
-      </div>
+      </Carousel>
 
+      {/* Thumbnail strip */}
       <div className="flex gap-3 overflow-x-auto pb-2">
         {images.map((image, index) => (
-          <button
-            type="button"
+          <Thumbnail
             key={image.src}
-            onClick={() => setActiveIndex(index)}
-            className={`relative h-20 w-28 shrink-0 overflow-hidden rounded-2xl border-2 transition ${
-              index === activeIndex
-                ? "border-indigo-500 shadow-lg"
-                : "border-transparent opacity-70 hover:opacity-100"
-            }`}
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="120px"
-              className="object-cover"
-            />
-          </button>
+            image={image}
+            isActive={index === activeIndex}
+            onClick={() => scrollTo(index)}
+          />
         ))}
       </div>
     </div>
   );
 }
-
-
-

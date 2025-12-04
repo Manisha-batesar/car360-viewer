@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { ChevronRight } from "lucide-react";
 
+// Types following Interface Segregation Principle
 export type Crumb = {
   label: string;
   href: string;
@@ -7,30 +10,50 @@ export type Crumb = {
 
 type BreadcrumbsProps = {
   items: Crumb[];
+  className?: string;
 };
 
-export function Breadcrumbs({ items }: BreadcrumbsProps) {
-  // Mirrors a marketplace-style top nav trail while keeping spacing tight.
+// Composable Breadcrumb Item - Single Responsibility
+type BreadcrumbItemProps = {
+  item: Crumb;
+  isLast: boolean;
+};
+
+function BreadcrumbItem({ item, isLast }: BreadcrumbItemProps) {
   return (
-    <nav aria-label="breadcrumbs" className="text-xs text-slate-500 md:text-sm">
+    <li className="flex items-center gap-2">
+      <Link
+        href={item.href}
+        className={cn(
+          "transition-colors hover:text-foreground",
+          isLast ? "text-foreground font-medium" : "text-muted-foreground"
+        )}
+      >
+        {item.label}
+      </Link>
+      {!isLast && (
+        <ChevronRight className="h-4 w-4 text-muted-foreground" />
+      )}
+    </li>
+  );
+}
+
+// Main Breadcrumbs component - Composition
+export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
+  return (
+    <nav
+      aria-label="breadcrumbs"
+      className={cn("text-xs md:text-sm", className)}
+    >
       <ul className="flex flex-wrap gap-2">
         {items.map((item, index) => (
-          <li key={item.href} className="flex items-center gap-2">
-            <Link
-              href={item.href}
-              className="text-slate-600 transition hover:text-indigo-600"
-            >
-              {item.label}
-            </Link>
-            {index < items.length - 1 && (
-              <span className="text-slate-400">›</span>
-            )}
-          </li>
+          <BreadcrumbItem
+            key={item.href}
+            item={item}
+            isLast={index === items.length - 1}
+          />
         ))}
       </ul>
     </nav>
   );
 }
-
-
-

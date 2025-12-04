@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import { DataCard } from "./SectionCard";
 import { PrimaryButton } from "./PrimaryButton";
+import { Slider } from "@/components/ui/slider";
 
+// Types following Interface Segregation Principle
 type RangeSetting = {
   label: string;
   min: number;
@@ -34,6 +36,7 @@ type PriceCalculatorProps = {
   config: CalculatorConfig;
 };
 
+// Utility function - Single Responsibility
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -41,6 +44,169 @@ const formatCurrency = (value: number) =>
     maximumFractionDigits: 0,
   }).format(value);
 
+// Custom hook for EMI calculation - Single Responsibility
+function useEmiCalculation(
+  principal: number,
+  monthlyRate: number,
+  months: number
+) {
+  return useMemo(() => {
+    if (monthlyRate === 0) {
+      return principal / months;
+    }
+    const factor = Math.pow(1 + monthlyRate, months);
+    return (principal * monthlyRate * factor) / (factor - 1);
+  }, [monthlyRate, months, principal]);
+}
+
+// Composable Slider with Label - Single Responsibility
+type LabeledSliderProps = {
+  id: string;
+  setting: RangeSetting;
+  value: number;
+  onChange: (value: number) => void;
+  suffix?: string;
+  className?: string;
+};
+
+function LabeledSlider({
+  id,
+  setting,
+  value,
+  onChange,
+  suffix = "",
+  className,
+}: LabeledSliderProps) {
+  const formatValue = (val: number) =>
+    suffix === "Months" ? `${val} ${suffix}` : formatCurrency(val);
+
+  return (
+    <div className={className}>
+      <label
+        htmlFor={id}
+        className="flex items-center justify-between text-sm font-medium text-foreground"
+      >
+        {setting.label}
+        <span className="text-muted-foreground">{formatValue(value)}</span>
+      </label>
+      <Slider
+        id={id}
+        min={setting.min}
+        max={setting.max}
+        step={setting.step}
+        value={[value]}
+        onValueChange={(values) => onChange(values[0])}
+        className="mt-3"
+      />
+      <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+        <span>{formatValue(setting.min)}</span>
+        <span>{formatValue(setting.max)}</span>
+      </div>
+    </div>
+  );
+}
+
+// Composable EMI Display - Single Responsibility
+type EmiDisplayProps = {
+  emi: string;
+  label: string;
+  perText: string;
+};
+
+function EmiDisplay({ emi, label, perText }: EmiDisplayProps) {
+  return (
+    <div>
+      <p className="text-sm font-semibold text-muted-foreground">{label}</p>
+      <p className="mt-2 text-4xl font-semibold text-violet-600">
+        {emi}{" "}
+        <span className="text-base font-medium text-muted-foreground">
+          {perText}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+// Composable Gauge Chart - Single Responsibility
+type GaugeChartProps = {
+  interestShare: number;
+  principal: number;
+  totalInterest: number;
+  totalPayable: number;
+};
+
+function GaugeChart({
+  interestShare,
+  principal,
+  totalInterest,
+  totalPayable,
+}: GaugeChartProps) {
+  const gaugeAngle = Math.min(Math.max(interestShare * 180, 5), 175);
+
+  return (
+    <div className="flex flex-col items-center justify-center">
+      {/* Gauge visual */}
+      <div className="relative h-40 w-40 overflow-hidden">
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: `conic-gradient(#10b981 0deg ${gaugeAngle}deg, #d1fae5 ${gaugeAngle}deg 180deg, transparent 180deg 360deg)`,
+          }}
+        />
+        <div className="absolute inset-[18%] rounded-full bg-muted" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-muted" />
+      </div>
+
+      {/* Legend */}
+      <div className="mt-4 w-full border-t pt-4 text-sm">
+        <div className="flex items-center justify-between text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Principal Loan Amount
+          </span>
+          <span className="font-semibold text-foreground">
+            {formatCurrency(principal)}
+          </span>
+        </div>
+        <div className="mt-2 flex items-center justify-between text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-200" />
+            Total Interest Payable
+          </span>
+          <span className="font-semibold text-foreground">
+            {formatCurrency(Math.round(totalInterest))}
+          </span>
+        </div>
+      </div>
+
+      {/* Total */}
+      <div className="mt-4 flex w-full items-center justify-between rounded-xl bg-card px-4 py-3 text-sm font-semibold shadow-inner">
+        <span className="flex items-center gap-2 text-violet-600">
+          ₹
+          <span className="text-muted-foreground">Total Amount Payable</span>
+        </span>
+        <span>{formatCurrency(Math.round(totalPayable))}</span>
+      </div>
+    </div>
+  );
+}
+
+// Composable Disclaimers - Single Responsibility
+type DisclaimersProps = {
+  disclaimers: string[];
+};
+
+function Disclaimers({ disclaimers }: DisclaimersProps) {
+  return (
+    <div className="mt-6 space-y-2 border-t border-dashed pt-4 text-sm text-muted-foreground">
+      {disclaimers.map((line) => (
+        <p key={line}>{line}</p>
+      ))}
+    </div>
+  );
+}
+
+// Main EMI Calculator component using composition
 export function PriceCalculator({ config }: PriceCalculatorProps) {
   const {
     title,
@@ -52,187 +218,104 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
     disclaimers,
   } = config;
 
-  // Treat the *sum* of loan and down payment as a fixed car price, so moving
-  // either slider automatically adjusts the other like the real site.
+  // Treat the sum of loan and down payment as a fixed car price
   const carPrice =
     sliders.loanAmount.defaultValue + sliders.downPayment.defaultValue;
 
-  // Core state keeps track of principal; down payment is derived from it.
+  // Core state
   const [loanAmount, setLoanAmount] = useState(sliders.loanAmount.defaultValue);
   const [duration, setDuration] = useState(sliders.duration.defaultValue);
 
   const currentDownPayment = carPrice - loanAmount;
-
   const principal = Math.max(loanAmount, minPrincipal);
   const monthlyRate = interestRate / 12 / 100;
   const months = duration;
 
-  const emi = useMemo(() => {
-    if (monthlyRate === 0) {
-      return principal / months;
-    }
-    const factor = Math.pow(1 + monthlyRate, months);
-    return (principal * monthlyRate * factor) / (factor - 1);
-  }, [monthlyRate, months, principal]);
+  // Use custom hook for EMI calculation
+  const emi = useEmiCalculation(principal, monthlyRate, months);
 
   const totalPayable = emi * months;
   const totalInterest = totalPayable - principal;
+  const interestShare = totalInterest / totalPayable || 0;
   const emiDisplay = formatCurrency(Math.round(emi));
 
-  const interestShare = totalInterest / totalPayable || 0;
-  const gaugeAngle = Math.min(Math.max(interestShare * 180, 5), 175);
+  // Handler for loan amount changes
+  const handleLoanChange = (next: number) => {
+    const rawDown = carPrice - next;
+    const clampedDown = Math.min(
+      Math.max(rawDown, sliders.downPayment.min),
+      sliders.downPayment.max
+    );
+    const adjustedLoan = carPrice - clampedDown;
+    setLoanAmount(
+      Math.min(
+        Math.max(adjustedLoan, sliders.loanAmount.min),
+        sliders.loanAmount.max
+      )
+    );
+  };
 
-  const renderSlider = (
-    id: string,
-    setting: RangeSetting,
-    value: number,
-    onChange: (next: number) => void,
-    suffix = ""
-  ) => (
-    <div>
-      <label
-        htmlFor={id}
-        className="flex items-center justify-between text-sm font-medium text-slate-700"
-      >
-        {setting.label}
-        <span className="text-slate-600">
-          {suffix === "Months" ? `${value} ${suffix}` : formatCurrency(value)}
-        </span>
-      </label>
-      <input
-        id={id}
-        type="range"
-        min={setting.min}
-        max={setting.max}
-        step={setting.step}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-2 w-full accent-indigo-600"
-      />
-      <div className="mt-1 flex justify-between text-xs text-slate-400">
-        <span>
-          {suffix === "Months"
-            ? `${setting.min} ${suffix}`
-            : formatCurrency(setting.min)}
-        </span>
-        <span>
-          {suffix === "Months"
-            ? `${setting.max} ${suffix}`
-            : formatCurrency(setting.max)}
-        </span>
-      </div>
-    </div>
-  );
+  // Handler for down payment changes
+  const handleDownPaymentChange = (next: number) => {
+    const clampedDown = Math.min(
+      Math.max(next, sliders.downPayment.min),
+      sliders.downPayment.max
+    );
+    const rawLoan = carPrice - clampedDown;
+    const clampedLoan = Math.min(
+      Math.max(rawLoan, sliders.loanAmount.min),
+      sliders.loanAmount.max
+    );
+    setLoanAmount(clampedLoan);
+  };
 
   return (
     <DataCard title={title}>
       <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
-        <div className="rounded-3xl border border-slate-100 bg-slate-50/60 p-6">
-          <p className="text-sm font-semibold text-slate-500">{hero.label}</p>
-          <p className="mt-2 text-4xl font-semibold text-violet-600">
-            {emiDisplay}{" "}
-            <span className="text-base font-medium text-slate-500">
-              {hero.perText}
-            </span>
-          </p>
-          <div className="mt-6 flex flex-col items-center justify-center">
-            <div className="relative h-40 w-40 overflow-hidden">
-              <div
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background: `conic-gradient(#10b981 0deg ${
-                    gaugeAngle * 1
-                  }deg, #d1fae5 ${gaugeAngle}deg 180deg, transparent 180deg 360deg)`,
-                }}
-              />
-              <div className="absolute inset-[18%] rounded-full bg-slate-50" />
-              <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-slate-50" />
-            </div>
-            <div className="mt-4 w-full border-t border-slate-200 pt-4 text-sm">
-              <div className="flex items-center justify-between text-slate-600">
-                <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  Principal Loan Amount
-                </span>
-                <span className="font-semibold text-slate-900">
-                  {formatCurrency(principal)}
-                </span>
-              </div>
-              <div className="mt-2 flex items-center justify-between text-slate-600">
-                <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-200" />
-                  Total Interest Payable
-                </span>
-                <span className="font-semibold text-slate-900">
-                  {formatCurrency(Math.round(totalInterest))}
-                </span>
-              </div>
-            </div>
-            <div className="mt-4 flex w-full items-center justify-between rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-inner">
-              <span className="flex items-center gap-2 text-violet-600">
-                ₹
-                <span className="text-slate-500">Total Amount Payable</span>
-              </span>
-              <span>{formatCurrency(Math.round(totalPayable))}</span>
-            </div>
+        {/* Left column - EMI display and gauge */}
+        <div className="rounded-2xl border bg-muted/50 p-6">
+          <EmiDisplay emi={emiDisplay} label={hero.label} perText={hero.perText} />
+          <div className="mt-6">
+            <GaugeChart
+              interestShare={interestShare}
+              principal={principal}
+              totalInterest={totalInterest}
+              totalPayable={totalPayable}
+            />
           </div>
         </div>
 
+        {/* Right column - Sliders and CTA */}
         <div className="space-y-8">
-          {renderSlider("loanAmount", sliders.loanAmount, loanAmount, (next) => {
-            // Clamp the new loan so the implied down payment stays within range.
-            const rawDown = carPrice - next;
-            const clampedDown = Math.min(
-              Math.max(rawDown, sliders.downPayment.min),
-              sliders.downPayment.max
-            );
-            const adjustedLoan = carPrice - clampedDown;
-            setLoanAmount(
-              Math.min(
-                Math.max(adjustedLoan, sliders.loanAmount.min),
-                sliders.loanAmount.max
-              )
-            );
-          })}
-          {renderSlider(
-            "downPayment",
-            sliders.downPayment,
-            currentDownPayment,
-            (next) => {
-              const clampedDown = Math.min(
-                Math.max(next, sliders.downPayment.min),
-                sliders.downPayment.max
-              );
-              const rawLoan = carPrice - clampedDown;
-              const clampedLoan = Math.min(
-                Math.max(rawLoan, sliders.loanAmount.min),
-                sliders.loanAmount.max
-              );
-              setLoanAmount(clampedLoan);
-            }
-          )}
-          {renderSlider(
-            "duration",
-            sliders.duration,
-            duration,
-            setDuration,
-            "Months"
-          )}
+          <LabeledSlider
+            id="loanAmount"
+            setting={sliders.loanAmount}
+            value={loanAmount}
+            onChange={handleLoanChange}
+          />
+          <LabeledSlider
+            id="downPayment"
+            setting={sliders.downPayment}
+            value={currentDownPayment}
+            onChange={handleDownPaymentChange}
+          />
+          <LabeledSlider
+            id="duration"
+            setting={sliders.duration}
+            value={duration}
+            onChange={setDuration}
+            suffix="Months"
+          />
           <PrimaryButton className="w-full justify-center py-3 text-base font-semibold">
             {ctaLabel}
           </PrimaryButton>
-          <p className="text-center text-xs text-slate-500">{hero.note}</p>
+          <p className="text-center text-xs text-muted-foreground">
+            {hero.note}
+          </p>
         </div>
       </div>
 
-      <div className="mt-6 space-y-2 border-t border-dashed border-slate-200 pt-4 text-sm text-slate-500">
-        {disclaimers.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-      </div>
+      <Disclaimers disclaimers={disclaimers} />
     </DataCard>
   );
 }
-
-
-
