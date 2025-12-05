@@ -214,16 +214,21 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
     disclaimers,
   } = config;
 
+  // Enforce a hard minimum loan amount (INR)
+  const MIN_LOAN = 100000;
+
   // Treat the sum of loan and down payment as a fixed car price
   const carPrice =
     sliders.loanAmount.defaultValue + sliders.downPayment.defaultValue;
 
   // Core state
-  const [loanAmount, setLoanAmount] = useState(sliders.loanAmount.defaultValue);
+  const [loanAmount, setLoanAmount] = useState(
+    Math.max(sliders.loanAmount.defaultValue, MIN_LOAN)
+  );
   const [duration, setDuration] = useState(sliders.duration.defaultValue);
 
   const currentDownPayment = carPrice - loanAmount;
-  const principal = Math.max(loanAmount, minPrincipal);
+  const principal = Math.max(loanAmount, minPrincipal, MIN_LOAN);
   const monthlyRate = interestRate / 12 / 100;
   const months = duration;
 
@@ -243,12 +248,12 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
       sliders.downPayment.max
     );
     const adjustedLoan = carPrice - clampedDown;
-    setLoanAmount(
-      Math.min(
-        Math.max(adjustedLoan, sliders.loanAmount.min),
-        sliders.loanAmount.max
-      )
+    const minLoanAllowed = Math.max(sliders.loanAmount.min, MIN_LOAN);
+    const clampedLoan = Math.min(
+      Math.max(adjustedLoan, minLoanAllowed),
+      sliders.loanAmount.max
     );
+    setLoanAmount(clampedLoan);
   };
 
   // Handler for down payment changes
@@ -258,8 +263,9 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
       sliders.downPayment.max
     );
     const rawLoan = carPrice - clampedDown;
+    const minLoanAllowed = Math.max(sliders.loanAmount.min, MIN_LOAN);
     const clampedLoan = Math.min(
-      Math.max(rawLoan, sliders.loanAmount.min),
+      Math.max(rawLoan, minLoanAllowed),
       sliders.loanAmount.max
     );
     setLoanAmount(clampedLoan);
@@ -285,7 +291,7 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
         <div className="space-y-8">
           <LabeledSlider
             id="loanAmount"
-            setting={sliders.loanAmount}
+            setting={{ ...sliders.loanAmount, min: Math.max(sliders.loanAmount.min, MIN_LOAN) }}
             value={loanAmount}
             onChange={handleLoanChange}
           />
