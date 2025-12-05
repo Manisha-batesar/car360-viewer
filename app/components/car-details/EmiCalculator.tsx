@@ -153,8 +153,8 @@ function GaugeChart({
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <div className="relative h-56 w-full overflow-hidden">
-        <div className="absolute left-1/2 top-2 h-72 w-72 -translate-x-1/2 -translate-y-10">
+      <div className="relative h-72 w-full overflow-visible">
+        <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2">
           <div className="relative h-full w-full rounded-full">
             <div
               className="absolute inset-0 rounded-full"
