@@ -45,6 +45,7 @@ export function transformApiData(apiData: ApiCarData): CarData {
     },
     { label: "Body Type", value: variant.body_type.toUpperCase() },
     { label: "Variant", value: variant.display_name },
+    { label: "Milage", value: `15 Kmpl` },
   ];
 
   // Build price calculator config from finance data
