@@ -65,15 +65,29 @@ function LabeledSlider({
   const formatValue = (val: number) =>
     suffix === "Months" ? `${val} ${suffix}` : formatCurrency(val);
 
+  const highlightLabel = id === "loanAmount";
+
   return (
     <div className={className}>
-      <label
-        htmlFor={id}
-        className="flex items-center justify-between text-sm font-medium text-foreground"
-      >
-        {setting.label}
-        <span className="text-muted-foreground">{formatValue(value)}</span>
-      </label>
+      <div className="flex items-end justify-between gap-3">
+        <div className="flex items-center gap-1 text-base font-semibold text-[#2f1b4d]">
+          <span className="relative inline-flex items-center">
+            {highlightLabel && (
+              <span className="absolute inset-0 -z-10 rounded-md bg-[#e8e1ff]" />
+            )}
+            <span className={highlightLabel ? "px-1.5 py-0.5" : ""}>
+              {setting.label}
+            </span>
+          </span>
+          {id === "downPayment" && (
+            <sup className="text-[11px] font-semibold text-[#7b1fd9]">*</sup>
+          )}
+        </div>
+        <span className="text-lg font-semibold text-[#7b1fd9]">
+          {formatValue(value)}
+        </span>
+      </div>
+
       <Slider
         id={id}
         min={setting.min}
@@ -81,9 +95,12 @@ function LabeledSlider({
         step={setting.step}
         value={[value]}
         onValueChange={(values) => onChange(values[0])}
-        className="mt-3"
+        className="mt-4"
+        trackClassName="h-2 bg-[#efe8ff]"
+        rangeClassName="bg-[#6b17ce]"
+        thumbClassName="size-5 border-0 bg-white shadow-[0_10px_20px_rgba(107,23,206,0.35)]"
       />
-      <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+      <div className="mt-2 flex justify-between text-xs font-medium text-[#7c7c8c]">
         <span>{formatValue(setting.min)}</span>
         <span>{formatValue(setting.max)}</span>
       </div>
@@ -103,11 +120,11 @@ type EmiDisplayProps = {
 
 function EmiDisplay({ emi, label, perText }: EmiDisplayProps) {
   return (
-    <div>
-      <p className="text-sm font-semibold text-muted-foreground">{label}</p>
-      <p className="mt-2 text-4xl font-semibold text-violet-600">
+    <div className="rounded-3xl bg-white/90 px-6 py-5 shadow-[0_10px_30px_rgba(111,26,209,0.05)]">
+      <p className="text-sm font-semibold text-[#8f8fa3]">{label}</p>
+      <p className="mt-2 text-5xl font-extrabold leading-tight text-[#7b1fd9]">
         {emi}{" "}
-        <span className="text-base font-medium text-muted-foreground">
+        <span className="align-baseline text-xl font-semibold text-[#8f8fa3]">
           {perText}
         </span>
       </p>
@@ -136,47 +153,54 @@ function GaugeChart({
 
   return (
     <div className="flex flex-col items-center justify-center">
-      {/* Gauge visual */}
-      <div className="relative h-40 w-40 overflow-hidden">
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background: `conic-gradient(#10b981 0deg ${gaugeAngle}deg, #d1fae5 ${gaugeAngle}deg 180deg, transparent 180deg 360deg)`,
-          }}
-        />
-        <div className="absolute inset-[18%] rounded-full bg-muted" />
-        <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-muted" />
+      <div className="relative h-56 w-full overflow-hidden">
+        <div className="absolute left-1/2 top-2 h-72 w-72 -translate-x-1/2 -translate-y-10">
+          <div className="relative h-full w-full rounded-full">
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: `conic-gradient(#aef2d9 0deg ${180 - gaugeAngle}deg, #00c7a5 ${180 - gaugeAngle}deg 180deg, #f3f7fb 180deg 360deg)`,
+              }}
+            />
+            <div className="absolute inset-[18%] rounded-full bg-white" />
+            <div className="absolute inset-[22%] rounded-full bg-[#f7f9fc]" />
+          </div>
+        </div>
       </div>
 
-      {/* Legend */}
-      <div className="mt-4 w-full border-t pt-4 text-sm">
-        <div className="flex items-center justify-between text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+      <div className="mt-4 w-full border-t border-[#efeff6] pt-4 text-sm">
+        <div className="flex items-center justify-between text-[#7c7c8c]">
+          <span className="flex items-center gap-2 font-medium">
+            <span className="h-3 w-3 rounded-[6px] bg-[#b8f1da]" />
             Principal Loan Amount
           </span>
-          <span className="font-semibold text-foreground">
+          <span className="font-semibold text-[#444466]">
             {formatCurrency(principal)}
           </span>
         </div>
-        <div className="mt-2 flex items-center justify-between text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-200" />
+        <div className="mt-2 flex items-center justify-between text-[#7c7c8c]">
+          <span className="flex items-center gap-2 font-medium">
+            <span className="h-3 w-3 rounded-[6px] bg-[#05c1a4]" />
             Total Interest Payable
           </span>
-          <span className="font-semibold text-foreground">
+          <span className="font-semibold text-[#444466]">
             {formatCurrency(Math.round(totalInterest))}
           </span>
         </div>
       </div>
 
-      {/* Total */}
-      <div className="mt-4 flex w-full items-center justify-between rounded-xl bg-card px-4 py-3 text-sm font-semibold shadow-inner">
-        <span className="flex items-center gap-2 text-violet-600">
-          ₹
-          <span className="text-muted-foreground">Total Amount Payable</span>
+      <div className="mt-5 flex w-full items-center justify-between rounded-2xl border border-[#eeeafc] bg-white px-4 py-3 text-sm font-semibold text-[#292948] shadow-[0_10px_30px_rgba(17,17,66,0.05)]">
+        <span className="flex items-center gap-3 text-[#5c0fb8]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ede3ff] text-base font-bold">
+            ₹
+          </span>
+          <span className="text-sm font-semibold text-[#3a3a5a]">
+            Total Amount Payable
+          </span>
         </span>
-        <span>{formatCurrency(Math.round(totalPayable))}</span>
+        <span className="text-base font-bold text-[#2d2d4d]">
+          {formatCurrency(Math.round(totalPayable))}
+        </span>
       </div>
     </div>
   );
@@ -192,7 +216,7 @@ type DisclaimersProps = {
 
 function Disclaimers({ disclaimers }: DisclaimersProps) {
   return (
-    <div className="mt-6 space-y-2 border-t border-dashed pt-4 text-sm text-muted-foreground">
+    <div className="mt-8 space-y-2 border-t border-dashed border-[#d9d9e4] pt-4 text-xs font-medium leading-relaxed text-[#8f8fa3]">
       {disclaimers.map((line) => (
         <p key={line}>{line}</p>
       ))}
@@ -272,12 +296,17 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
   };
 
   return (
-    <DataCard title={title}>
-      <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
+    <DataCard
+      title={title}
+      className="rounded-[30px] border-[#edeaf7] bg-white shadow-[0_20px_60px_rgba(17,17,66,0.05)]"
+      headerClassName="px-8 pt-8"
+      contentClassName="px-8 pb-8"
+    >
+      <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:divide-x lg:divide-[#f0eff7]">
         {/* Left column - EMI display and gauge */}
-        <div className="rounded-2xl border bg-muted/50 p-6">
+        <div className="space-y-6 pr-0 lg:pr-8">
           <EmiDisplay emi={emiDisplay} label={hero.label} perText={hero.perText} />
-          <div className="mt-6">
+          <div className="rounded-3xl border border-[#eff2f8] bg-[#f9fbff] px-6 py-6 shadow-inner">
             <GaugeChart
               interestShare={interestShare}
               principal={principal}
@@ -288,7 +317,7 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
         </div>
 
         {/* Right column - Sliders and CTA */}
-        <div className="space-y-8">
+        <div className="flex flex-col gap-7 pl-0 lg:pl-8">
           <LabeledSlider
             id="loanAmount"
             setting={{ ...sliders.loanAmount, min: Math.max(sliders.loanAmount.min, MIN_LOAN) }}
@@ -308,12 +337,13 @@ export function PriceCalculator({ config }: PriceCalculatorProps) {
             onChange={setDuration}
             suffix="Months"
           />
-          <PrimaryButton className="w-full justify-center py-3 text-base font-semibold">
+          <PrimaryButton className="w-full justify-center gap-3 rounded-full bg-[#6b17ce] py-4 text-base font-semibold shadow-[0_16px_30px_rgba(107,23,206,0.35)] hover:bg-[#5a12b0]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6c923] text-sm font-bold text-[#422200]">
+              ₹
+            </span>
             {ctaLabel}
           </PrimaryButton>
-          <p className="text-center text-xs text-muted-foreground">
-            {hero.note}
-          </p>
+          <p className="text-sm font-medium text-[#8f8fa3]">{hero.note}</p>
         </div>
       </div>
 
