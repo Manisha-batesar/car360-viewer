@@ -149,19 +149,46 @@ function GaugeChart({
   totalInterest,
   totalPayable,
 }: GaugeChartProps) {
-  const gaugeAngle = Math.min(Math.max(interestShare * 180, 5), 175);
+  // Ensure interest share is a finite value between 0 and 1
+  const share = Math.max(0, Math.min(1, Number.isFinite(interestShare) ? interestShare : 0));
+
+  // Place the green arc at the end of the circle (near 360deg) so it visually starts at
+  // the right edge and grows upward toward the top as `share` increases.
+  // startDeg no longer needed when using SVG arc; kept computation removed
+
+  // Use an SVG semicircle for pixel-accurate control. The semicircle path runs from
+  // right (3 o'clock) -> top (12 o'clock) -> left (9 o'clock). We control the visible
+  // portion of the top arc with strokeDashoffset so the green arc grows from right up to top.
+  const R = 84; // radius in SVG user units (keeps similar sizing to previous layout)
+  const strokeW = 18; // thinner stroke to match screenshot
+  const CX = 100;
+  const CY = 100;
+  const arcLength = Math.PI * R; // length of semicircle
+  const visibleLength = share * arcLength;
+  const dashOffset = Math.round(arcLength - visibleLength);
+
+  const topArcPath = `M ${CX + R} ${CY} A ${R} ${R} 0 0 0 ${CX - R} ${CY}`;
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <div className="relative h-72 w-full overflow-visible">
+      <div className="relative h-36 w-full overflow-hidden">
         <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2">
           <div className="relative h-full w-full rounded-full">
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: `conic-gradient(#aef2d9 0deg ${180 - gaugeAngle}deg, #00c7a5 ${180 - gaugeAngle}deg 180deg, #f3f7fb 180deg 360deg)`,
-              }}
-            />
+            <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+              {/* background semicircle */}
+              <path d={topArcPath} stroke="#e9f0f4" strokeWidth={strokeW} strokeLinecap="round" fill="none" />
+              {/* foreground (green) arc - controlled via strokeDashoffset */}
+              <path
+                d={topArcPath}
+                stroke="#00c7a5"
+                strokeWidth={strokeW}
+                strokeLinecap="round"
+                fill="none"
+                strokeDasharray={arcLength}
+                strokeDashoffset={dashOffset}
+                style={{ transition: "stroke-dashoffset 280ms ease" }}
+              />
+            </svg>
             <div className="absolute inset-[18%] rounded-full bg-white" />
             <div className="absolute inset-[22%] rounded-full bg-[#f7f9fc]" />
           </div>
