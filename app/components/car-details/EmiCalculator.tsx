@@ -210,7 +210,7 @@ function GaugeChart({
         </div>
       </div>
 
-      <div className="mt-5 flex w-full items-center justify-between rounded-2xl border border-[#eeeafc] bg-white px-4 py-3 text-sm font-semibold text-[#292948] shadow-[0_10px_30px_rgba(17,17,66,0.05)]">
+      <div className="mt-5 flex w-full items-center justify-between rounded-2xl border border-[#eeeafc] bg-white px-4 py-3 text-sm font-semibold text-[#292948] shadow-[0_10px_30px_rgba(17,17,66,0.05)] min-h-18">
         <span className="flex items-center gap-3 text-[#5c0fb8]">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ede3ff] text-base font-bold">
             ₹
